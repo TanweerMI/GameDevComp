@@ -125,7 +125,8 @@ public class TextTypeWrite : MonoBehaviour {
 			text.text = text.text.Substring(0, text.text.Length - leadingChar.Length);
 		}
 
-		yield return null;
+		//yield return StartCoroutine(fade.fadeOut(2f, "NextSceneName"));
+		//yield return null;
 	}
 
 	IEnumerator TypeWriterTMP() {
@@ -145,6 +146,8 @@ public class TextTypeWrite : MonoBehaviour {
 		if (leadingChar != "") {
 			tmpProText.text = tmpProText.text.Substring(0, tmpProText.text.Length - leadingChar.Length);
 		}
+
+		//yield return StartCoroutine(fade.FadeOutFadeIn(2f, "NextSceneName"));
 
 	}
 
