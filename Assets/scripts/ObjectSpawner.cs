@@ -4,6 +4,32 @@ using UnityEngine;
 
 public class ObjectSpawner : MonoBehaviour {
 
+
+    public float spawnRate = 1f; //seconds
+    public GameObject[] objectToSpawn;
+    public bool canSpawn = true;
+
+    public float spawnAfterHowManySeconds = 2f;
+
+
+
+	private void Start() {
+        StartCoroutine(spawner());
+	}
+
+    private IEnumerator spawner() {
+        WaitForSeconds wait = new WaitForSeconds(spawnRate);
+
+        while (canSpawn) {
+            yield return wait;
+            int rand = Random.Range(0, objectToSpawn.Length);
+            GameObject toSpawn = objectToSpawn[rand];
+
+            Instantiate(toSpawn, transform.position, Quaternion.identity);
+		}
+	}
+
+	/*
     public GameObject[] objectsToSpawn; 
     public int numberOfInstances = 1;
     public Vector2 area = new Vector2(10f, 10f);
@@ -37,4 +63,5 @@ public class ObjectSpawner : MonoBehaviour {
             }
         }
     }
+    */
 }
