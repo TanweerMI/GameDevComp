@@ -375,28 +375,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 505610881}
+  - component: {fileID: 505610883}
   - component: {fileID: 505610882}
-  - component: {fileID: 505610880}
   m_Layer: 0
   m_Name: fade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &505610880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 505610879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa9eb9164ec83b647ac61758918d7dc3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fade: {fileID: 505610882}
+  m_IsActive: 1
 --- !u!4 &505610881
 Transform:
   m_ObjectHideFlags: 0
@@ -422,7 +409,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 505610879}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e25649027b3c9f48b0a8e14991fc227, type: 3}
+  m_Script: {fileID: 11500000, guid: 7766a26817b3b0d40aab041ab74bf4e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fade: {fileID: 505610883}
+--- !u!114 &505610883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 505610879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30f84b025c03414ca1b58c55a77fa73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   canvasgroup: {fileID: 2064357528}
