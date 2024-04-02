@@ -161,7 +161,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 68432018}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e25649027b3c9f48b0a8e14991fc227, type: 3}
+  m_Script: {fileID: 11500000, guid: a30f84b025c03414ca1b58c55a77fa73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   canvasgroup: {fileID: 584784475}
@@ -267,7 +267,7 @@ GameObject:
   - component: {fileID: 626729188}
   - component: {fileID: 626729191}
   - component: {fileID: 626729190}
-  - component: {fileID: 626729189}
+  - component: {fileID: 626729192}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -294,32 +294,6 @@ RectTransform:
   m_AnchoredPosition: {x: 38.8, y: -2.0034}
   m_SizeDelta: {x: 200, y: 46}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &626729189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626729187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4de4c7944ada8dd4bba7f0fdef24509d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  text: {fileID: 0}
-  tmpProText: {fileID: 626729190}
-  delayBeforeStart: 0
-  timeBtwChars: 0.1
-  leadingChar: '|'
-  leadingCharBeforeDelay: 1
-  startOnEnable: 1
-  clearAtStart: 0
-  startOnCollision: 0
-  collisionExitOptions: 0
-  fade: {fileID: 68432020}
-  wantToFadeIn: 1
-  nextBuildSceneName: StartGame
-  delayAfterFade: 2
 --- !u!114 &626729190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,6 +393,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 626729187}
   m_CullTransparentMesh: 1
+--- !u!114 &626729192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 626729187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b40333af13a137641ac5ed79bef6739b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: {fileID: 0}
+  tmpProText: {fileID: 626729190}
+  delayBeforeStart: 0
+  timeBtwChars: 0.1
+  leadingChar: '|'
+  leadingCharBeforeDelay: 0
+  startOnEnable: 1
+  clearAtStart: 0
+  startOnCollision: 0
+  collisionExitOptions: 0
+  fade: {fileID: 68432020}
+  wantToFadeIn: 1
+  nextBuildSceneName: StartGame
+  delayAfterFade: 2
 --- !u!1 &639340176
 GameObject:
   m_ObjectHideFlags: 0
