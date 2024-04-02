@@ -4,10 +4,11 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class TextTypeWrite : MonoBehaviour {
 
-	FadeInFadeOut fade;
+	
 
 	[SerializeField] Text text;
 	[SerializeField] TMP_Text tmpProText;
@@ -25,6 +26,11 @@ public class TextTypeWrite : MonoBehaviour {
 	[SerializeField] private bool startOnCollision = false;
 	enum options { clear, complete }
 	[SerializeField] options collisionExitOptions;
+
+	public FadeInFadeOut fade;
+	public bool wantToFadeIn;
+	public string nextBuildSceneName;
+	public int delayAfterFade = 2;
 
 	// Use this for initialization
 	void Awake() {
@@ -47,7 +53,9 @@ public class TextTypeWrite : MonoBehaviour {
 			tmpProText.text = "";
 		}
 
-		fade = FindObjectOfType<FadeInFadeOut>();
+		if (wantToFadeIn == true) {
+			fade = FindObjectOfType<FadeInFadeOut>();
+		}
 	}
 
 	private void OnEnable() {
@@ -94,12 +102,20 @@ public class TextTypeWrite : MonoBehaviour {
 			text.text = "";
 
 			StartCoroutine("TypeWriterText");
+
+			if (wantToFadeIn == true) {
+				fade.fadeInn();
+				//WaitForSeconds(1);
+				SceneManager.LoadScene("StartGame");
+			}
 		}
 
 		if (tmpProText != null) {
 			tmpProText.text = "";
 
 			StartCoroutine("TypeWriterTMP");
+
+			
 		}
 	}
 
@@ -125,8 +141,12 @@ public class TextTypeWrite : MonoBehaviour {
 			text.text = text.text.Substring(0, text.text.Length - leadingChar.Length);
 		}
 
-		//yield return StartCoroutine(fade.fadeOut(2f, "NextSceneName"));
-		//yield return null;
+		if (wantToFadeIn == true) {
+			fade.fadeInn();
+			yield return new WaitForSeconds(delayAfterFade);
+			SceneManager.LoadScene(nextBuildSceneName);
+		}
+
 	}
 
 	IEnumerator TypeWriterTMP() {
@@ -146,6 +166,18 @@ public class TextTypeWrite : MonoBehaviour {
 		if (leadingChar != "") {
 			tmpProText.text = tmpProText.text.Substring(0, tmpProText.text.Length - leadingChar.Length);
 		}
+		if (wantToFadeIn == true) {
+			fade.fadeInn();
+			yield return new WaitForSeconds(delayAfterFade);
+			SceneManager.LoadScene(nextBuildSceneName);
+		}
+		/*
+		if (wantToFadeIn == true) {
+			fade.fadeInn();
+			yield return new WaitForSeconds(1);
+			SceneManager.LoadScene("StartGame");
+		}
+		*/
 
 		//yield return StartCoroutine(fade.FadeOutFadeIn(2f, "NextSceneName"));
 

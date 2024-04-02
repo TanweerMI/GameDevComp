@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 68432019}
   - component: {fileID: 68432020}
   m_Layer: 0
-  m_Name: SceneTransition
+  m_Name: SceneTransitionManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -167,7 +167,7 @@ MonoBehaviour:
   canvasgroup: {fileID: 584784475}
   fadeIn: 0
   fadeOut: 0
-  timeToFade: 0
+  timeToFade: 1
 --- !u!1 &584784471
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,7 +219,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -252,7 +252,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 584784471}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 1
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -316,6 +316,10 @@ MonoBehaviour:
   clearAtStart: 0
   startOnCollision: 0
   collisionExitOptions: 0
+  fade: {fileID: 68432020}
+  wantToFadeIn: 1
+  nextBuildSceneName: StartGame
+  delayAfterFade: 2
 --- !u!114 &626729190
 MonoBehaviour:
   m_ObjectHideFlags: 0
