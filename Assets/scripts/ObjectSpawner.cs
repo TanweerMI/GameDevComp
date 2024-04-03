@@ -9,7 +9,7 @@ public class ObjectSpawner : MonoBehaviour {
     public GameObject[] objectToSpawn;
 
     //this will be referenced in the sleep script
-    public bool canSpawn = false;
+    public bool canSpawn;
 
     //public float spawnAfterHowManySeconds = 2f;
     public Vector2 spawnPosJitter;

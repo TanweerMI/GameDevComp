@@ -17,6 +17,7 @@ public class InteractScript : MonoBehaviour
             if (Input.GetKeyDown(interactKey))
             {
                 interactAction.Invoke();
+                Debug.Log(interactKey + " pressed");
             }
         }
     }
