@@ -1265,11 +1265,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d4b7e219bac6a34fa3f520187432413, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnRate: 5
   objectToSpawn:
   - {fileID: 1465547569}
   canSpawn: 1
   spawnPosJitter: {x: 20, y: 20}
+  howManyToSpawn: 20
 --- !u!4 &967627151
 Transform:
   m_ObjectHideFlags: 0

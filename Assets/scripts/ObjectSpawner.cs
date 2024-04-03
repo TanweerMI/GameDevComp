@@ -5,7 +5,7 @@ using UnityEngine;
 public class ObjectSpawner : MonoBehaviour {
 
 
-    public float spawnRate = 1f; //seconds
+    //public float spawnRate = 1f; //seconds
     public GameObject[] objectToSpawn;
 
     //this will be referenced in the sleep script
@@ -13,21 +13,25 @@ public class ObjectSpawner : MonoBehaviour {
 
     //public float spawnAfterHowManySeconds = 2f;
     public Vector2 spawnPosJitter;
+    public int howManyToSpawn = 1;
 
 
     private void Update() {
         while (canSpawn) {
-            //yield return wait;
-            int rand = Random.Range(0, objectToSpawn.Length);
-            GameObject toSpawn = objectToSpawn[rand];
 
-            Vector2 v2SpawnPos = transform.position;
-            v2SpawnPos += Vector2.right * spawnPosJitter.x * (Random.value - 0.5f);
-            //v2SpawnPos += Vector2.left * spawnPosJitter.x * (Random.value - 0.5f);
-            v2SpawnPos += Vector2.up * spawnPosJitter.y * (Random.value - 0.5f);
+            for (int i = 0; i < howManyToSpawn; i++) {
+                //yield return wait;
+                int rand = Random.Range(0, objectToSpawn.Length);
+                GameObject toSpawn = objectToSpawn[rand];
 
-            Instantiate(toSpawn, v2SpawnPos, Quaternion.identity); //* 20
-            Debug.Log("Spanwed ", toSpawn);
+                Vector2 v2SpawnPos = transform.position;
+                v2SpawnPos += Vector2.right * spawnPosJitter.x * (Random.value - 0.5f);
+                //v2SpawnPos += Vector2.left * spawnPosJitter.x * (Random.value - 0.5f);
+                v2SpawnPos += Vector2.up * spawnPosJitter.y * (Random.value - 0.5f);
+
+                Instantiate(toSpawn, v2SpawnPos, Quaternion.identity); //* 20
+                Debug.Log("Spanwed ", toSpawn);
+            }
             canSpawn = false;
         }
     }
