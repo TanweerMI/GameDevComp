@@ -57,29 +57,29 @@ public class PlantMenu : MonoBehaviour
     public void ChoiceSelection1()
     {
         Instantiate(bushyPlant, currentPlant.transform.position, currentPlant.transform.rotation);
-        Destroy(currentPlant);
+        XButton();
     }
 
     public void ChoiceSelection2()
     {
         Instantiate(foodPlant1, currentPlant.transform.position, currentPlant.transform.rotation);
-        Destroy(currentPlant);
+        XButton();
     }
 
     public void ChoiceSelection3()
     {
         Instantiate(foodPlant2, currentPlant.transform.position, currentPlant.transform.rotation);
-        Destroy(currentPlant);
+        XButton();
     }
 
     public void ChoiceSelection4()
     {
         Instantiate(aloeVera, currentPlant.transform.position, currentPlant.transform.rotation);
-        Destroy(currentPlant);
+        XButton();
     }
     public void ChoiceSelection5()
     {
         Instantiate(jutePlant, currentPlant.transform.position, currentPlant.transform.rotation);
-        Destroy(currentPlant);
+        XButton();
     }
 }
