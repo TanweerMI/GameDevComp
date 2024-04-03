@@ -15,82 +15,47 @@ public class ObjectSpawner : MonoBehaviour {
     public Vector2 spawnPosJitter;
     public int howManyToSpawn = 1;
 
+    public Vector2 exclusionZoneCenter; // Center of the exclusion zone
+    public Vector2 exclusionZoneSize; // Size of the exclusion zone - 10, 10 
+
 
     private void Update() {
-        while (canSpawn) {
-
-            for (int i = 0; i < howManyToSpawn; i++) {
-                //yield return wait;
+        if (canSpawn) {
+            int spawnedCount = 0;
+            while (spawnedCount < howManyToSpawn) {
                 int rand = Random.Range(0, objectToSpawn.Length);
                 GameObject toSpawn = objectToSpawn[rand];
 
-                Vector2 v2SpawnPos = transform.position;
-                v2SpawnPos += Vector2.right * spawnPosJitter.x * (Random.value - 0.5f);
-                //v2SpawnPos += Vector2.left * spawnPosJitter.x * (Random.value - 0.5f);
-                v2SpawnPos += Vector2.up * spawnPosJitter.y * (Random.value - 0.5f);
+                Vector2 v2SpawnPos = GetValidSpawnPosition();
 
-                Instantiate(toSpawn, v2SpawnPos, Quaternion.identity); //* 20
-                Debug.Log("Spanwed ", toSpawn);
+                Instantiate(toSpawn, v2SpawnPos, Quaternion.identity);
+                Debug.Log("Spawned " + toSpawn.name);
+
+                spawnedCount++;
             }
+
             canSpawn = false;
         }
     }
+
+
+    //maths
+    private Vector2 GetValidSpawnPosition() {
+        Vector2 potentialSpawnPos;
+        do {
+            potentialSpawnPos = transform.position;
+            potentialSpawnPos += new Vector2(spawnPosJitter.x * (Random.value - 0.5f), spawnPosJitter.y * (Random.value - 0.5f));
+        } while (IsInExclusionZone(potentialSpawnPos));
+
+        Debug.Log(potentialSpawnPos);
+        return potentialSpawnPos;
+    }
+
+    private bool IsInExclusionZone(Vector2 spawnPos) {
+        return (spawnPos.x > exclusionZoneCenter.x - exclusionZoneSize.x / 2 &&
+                spawnPos.x < exclusionZoneCenter.x + exclusionZoneSize.x / 2 &&
+                spawnPos.y > exclusionZoneCenter.y - exclusionZoneSize.y / 2 &&
+                spawnPos.y < exclusionZoneCenter.y + exclusionZoneSize.y / 2);
+    }
+
 }
-
-    /*
-    private IEnumerator spawner() {
-        WaitForSeconds wait = new WaitForSeconds(spawnRate);
-
-
-        while (canSpawn) {
-            yield return wait;
-            int rand = Random.Range(0, objectToSpawn.Length);
-            GameObject toSpawn = objectToSpawn[rand];
-
-            Vector2 v2SpawnPos = transform.position;
-            v2SpawnPos += Vector2.right * spawnPosJitter.x * (Random.value - 0.5f);
-            //v2SpawnPos += Vector2.left * spawnPosJitter.x * (Random.value - 0.5f);
-            v2SpawnPos += Vector2.up * spawnPosJitter.y * (Random.value - 0.5f);
-
-            Instantiate(toSpawn, v2SpawnPos, Quaternion.identity);
-            Debug.Log("Spanwed ", toSpawn);
-		}
-	}
-    */
-
-	/*
-    public GameObject[] objectsToSpawn; 
-    public int numberOfInstances = 1;
-    public Vector2 area = new Vector2(10f, 10f);
-
-    private void Start() {
-        InstantiateObjects();
-    }
-
-    private void InstantiateObjects() {
-        // Check if there are prefabs in the array
-        if (objectsToSpawn.Length == 0) {
-            Debug.Log("no obect assigned");
-            return;
-        }
-
-        // Calculate the minimum and maximum positions for the area
-        Vector2 minPos = (Vector2)transform.position - area / 2f;
-        Vector2 maxPos = (Vector2)transform.position + area / 2f;
-
-        for (int i = 0; i < numberOfInstances; i += 1) {
-            for (int j = 0; j < numberOfInstances; j++) {
-                // Pick a random prefab from the array
-                int randomIndex = Random.Range(0, objectsToSpawn.Length);
-                GameObject prefab = objectsToSpawn[randomIndex];
-
-
-                Vector2 randomPos = new Vector2(Random.Range(minPos.x, maxPos.x), Random.Range(minPos.y, maxPos.y));
-
-                // Instantiate the prefab at the random position
-                Instantiate(prefab, randomPos, Quaternion.identity, transform);
-            }
-        }
-    }
-    */
-
