@@ -19,7 +19,7 @@ public class FadeInFadeOut : MonoBehaviour {
 
                 if (canvasgroup.alpha >= 1) {
                     fadeIn = false;
-                }
+                }  
             }
             
 		}
@@ -27,7 +27,7 @@ public class FadeInFadeOut : MonoBehaviour {
             if (canvasgroup.alpha >= 0) {
                 canvasgroup.alpha -= timeToFade * Time.deltaTime;
                 if (canvasgroup.alpha == 0) {
-                    fadeIn = false;
+                    fadeOut = false;
 				}
 			}
 		}

@@ -12,9 +12,7 @@ public class FadeOutController : MonoBehaviour {
         fade = FindObjectOfType<FadeInFadeOut>();
         fade.fadeOutt();
     }
+    
 
-    // Update is called once per frame
-    void Update() {
-        
-    }
+    
 }

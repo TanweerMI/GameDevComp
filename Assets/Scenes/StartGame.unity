@@ -952,7 +952,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &505610881
 Transform:
   m_ObjectHideFlags: 0
@@ -2829,7 +2829,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   interactionBool: {fileID: 0}
   objectSpawner: {fileID: 0}
-  sleeping: 0
+  fadee: {fileID: 0}
+  fadeDuration: 2
 --- !u!4 &1384618765
 Transform:
   m_ObjectHideFlags: 0

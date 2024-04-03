@@ -6,12 +6,8 @@ public class BedSleepScript : MonoBehaviour {
 
     public InteractScript interactionBool;
     public ObjectSpawner objectSpawner;
-
-    //TO DO
-    //fade effect
-    //plant grow effect
-
-    //public bool sleeping = false;
+    public FadeInFadeOut fadee;
+    public float fadeDuration = 2f;
 
     // Start is called before the first frame update
     void Start() {
@@ -20,46 +16,28 @@ public class BedSleepScript : MonoBehaviour {
         }
         if (objectSpawner == null) {
             objectSpawner = FindObjectOfType<ObjectSpawner>();
-		}
-    }
-
-	private void Update() {
-        if (Input.GetKeyDown(interactionBool.interactKey) && interactionBool.isInRange == true) {
-            
-            //Debug.Log("key pressed: " + interactionBool.interactKey);
-            
-            //put all of your logic here
-            objectSpawner.canSpawn = true;
-
-
-            //fade effect
-
-
-            //Debug.Log("can spawn = " + objectSpawner.canSpawn);
-            
         }
-        
-        //sleeping = false;
-        //Debug.Log("can spawn = " + objectSpawner.canSpawn);
-
+        if (fadee == null) {
+            fadee = FindObjectOfType<FadeInFadeOut>();
+        }
     }
 
-    /*
-	public bool spawnOres() {
-        if (interactionBool.isInRange == true) {
-            sleeping = true;
+    private void Update() {
+        if (Input.GetKeyDown(interactionBool.interactKey) && interactionBool.isInRange == true) {
+            StartCoroutine(afterSleep());
+        }
+
+        IEnumerator afterSleep() {
+            //PUT ALL OF YOUR AFTER SLEEP LOGIC HERE
+            fadee.fadeInn();
+            Debug.Log("fade in");
+            yield return new WaitForSeconds(fadeDuration);
             objectSpawner.canSpawn = true;
-		}
-        return false;
-	}
-    */
+            fadee.fadeOutt();
+            Debug.Log("fade out");
+            yield return new WaitForSeconds(fadeDuration);
 
-    
 
-    /*
-    // Update is called once per frame
-    void Update() {
-        return;
+        }
     }
-    */
 }
