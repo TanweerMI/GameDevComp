@@ -111,11 +111,11 @@ MonoBehaviour:
     overrideState: 0
     value: 1
   temperature:
-    overrideState: 0
-    value: 0
+    overrideState: 1
+    value: -20
   tint:
-    overrideState: 0
-    value: 0
+    overrideState: 1
+    value: -10
   colorFilter:
     overrideState: 0
     value: {r: 0.5735154, g: 0.5575579, b: 0.87169814, a: 1}
@@ -123,8 +123,8 @@ MonoBehaviour:
     overrideState: 0
     value: 0
   saturation:
-    overrideState: 0
-    value: 0
+    overrideState: 1
+    value: -10
   brightness:
     overrideState: 0
     value: 0
@@ -132,8 +132,8 @@ MonoBehaviour:
     overrideState: 0
     value: 0
   contrast:
-    overrideState: 0
-    value: 0
+    overrideState: 1
+    value: 15
   mixerRedOutRedIn:
     overrideState: 0
     value: 100
@@ -163,7 +163,7 @@ MonoBehaviour:
     value: 198
   lift:
     overrideState: 1
-    value: {x: 0.61217767, y: 0.5865531, z: 1, w: 0}
+    value: {x: 0.34831405, y: 0.68018055, z: 1, w: 0}
   gamma:
     overrideState: 0
     value: {x: 0.7549884, y: 0.86606216, z: 1, w: 0}
