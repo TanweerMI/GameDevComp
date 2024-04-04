@@ -13,28 +13,39 @@ public class postProcessCameraController : MonoBehaviour {
     going to randomly select one and send it everytime the sleep script is called
     */
 
-    public PostProcessVolume volume;
-    public PostProcessProfile[] profiles; //like hot, cold, etc - different weather things
-    //public bool disable;
-
+    public PostProcessVolume masterPostVolume;
+    public PostProcessVolume[] allPostProcessingVolumes;
     public bool isOn;
-
-    
     
 
     // Start is called before the first frame update
     void Start() {
 
-        //isOn = false;
-        //volume.enabled = false;
-
-
+        isOn = false;
         applyRandomProfile();
     }
 
+    
     public void applyRandomProfile() {
-        return;
-	}
+
+        foreach (var volume in allPostProcessingVolumes) {
+            volume.enabled = false;
+        }
+
+
+        int randomIndex = Random.Range(0, allPostProcessingVolumes.Length);
+        PostProcessVolume randomVolume = allPostProcessingVolumes[randomIndex];
+        randomVolume.enabled = true;
+
+        Debug.Log(randomVolume);
+        masterPostVolume = randomVolume;
+
+        
+        
+        isOn = true;
+
+    }
+    
 
 
 
