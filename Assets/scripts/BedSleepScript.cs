@@ -13,30 +13,23 @@ public class BedSleepScript : MonoBehaviour
     public bool isSleeping;
 
     // Start is called before the first frame update
-    void Start()
-    {
-        if (interactionBool == null)
-        {
+    void Start() {
+        if (interactionBool == null) {
             interactionBool = FindObjectOfType<InteractScript>();
         }
-        if (objectSpawner == null)
-        {
+        if (objectSpawner == null) {
             objectSpawner = FindObjectOfType<ObjectSpawner>();
         }
-        if (fadee == null)
-        {
+        if (fadee == null) {
             fadee = FindObjectOfType<FadeInFadeOut>();
         }
     }
 
-    public void Update()
-    {
-        if (isSleeping)
-        {
+    public void Update() {
+        if (isSleeping) {
             currentDuration -= Time.deltaTime;
             fadee.fadeInn(); ;
-            if (currentDuration <= 0)
-            {
+            if (currentDuration <= 0) {
                 //PUT ALL OF YOUR AFTER SLEEP LOGIC HERE
                 objectSpawner.canSpawn = true;
                 fadee.fadeOutt();
@@ -47,8 +40,7 @@ public class BedSleepScript : MonoBehaviour
     }
 
 
-    public void SleepAction()
-    {
+    public void SleepAction() {
         isSleeping = true;
     }
 }
