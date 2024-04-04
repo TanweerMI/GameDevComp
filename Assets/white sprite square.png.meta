@@ -169,7 +169,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      white sprite square_0: 5156142717759774157
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

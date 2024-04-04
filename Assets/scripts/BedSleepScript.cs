@@ -9,6 +9,8 @@ public class BedSleepScript : MonoBehaviour
     public ObjectSpawner objectSpawner;
     public FadeInFadeOut fadee;
     public float fadeDuration = 2f;
+    public float currentDuration = 2f;
+    public bool isSleeping;
 
     // Start is called before the first frame update
     void Start()
@@ -27,25 +29,26 @@ public class BedSleepScript : MonoBehaviour
         }
     }
 
-    private void Update()
+    public void Update()
     {
-        if (Input.GetKeyDown(interactionBool.interactKey) && interactionBool.isInRange == true)
+        if (isSleeping)
         {
-            StartCoroutine(afterSleep());
+            currentDuration -= Time.deltaTime;
+            fadee.fadeInn(); ;
+            if (currentDuration <= 0)
+            {
+                //PUT ALL OF YOUR AFTER SLEEP LOGIC HERE
+                objectSpawner.canSpawn = true;
+                fadee.fadeOutt();
+                currentDuration = fadeDuration;
+                isSleeping = false;
+            }
         }
-
-        IEnumerator afterSleep()
-        {
-            //PUT ALL OF YOUR AFTER SLEEP LOGIC HERE
-            fadee.fadeInn();
-            Debug.Log("fade in");
-            yield return new WaitForSeconds(fadeDuration);
-            objectSpawner.canSpawn = true;
-            fadee.fadeOutt();
-            Debug.Log("fade out");
-            yield return new WaitForSeconds(fadeDuration);
+    }
 
 
-        }
+    public void SleepAction()
+    {
+        isSleeping = true;
     }
 }
