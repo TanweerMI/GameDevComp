@@ -29,7 +29,7 @@ public class ObjectSpawner : MonoBehaviour {
                 Vector2 v2SpawnPos = GetValidSpawnPosition();
 
                 Instantiate(toSpawn, v2SpawnPos, Quaternion.identity);
-                Debug.Log("Spawned " + toSpawn.name);
+                //Debug.Log("Spawned " + toSpawn.name);
 
                 spawnedCount++;
             }
@@ -47,7 +47,7 @@ public class ObjectSpawner : MonoBehaviour {
             potentialSpawnPos += new Vector2(spawnPosJitter.x * (Random.value - 0.5f), spawnPosJitter.y * (Random.value - 0.5f));
         } while (IsInExclusionZone(potentialSpawnPos));
 
-        Debug.Log(potentialSpawnPos);
+        //Debug.Log(potentialSpawnPos);
         return potentialSpawnPos;
     }
 

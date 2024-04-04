@@ -15,22 +15,24 @@ public class postProcessCameraController : MonoBehaviour {
 
     public PostProcessVolume masterPostVolume;
     public PostProcessVolume[] allPostProcessingVolumes;
-    public bool isOn;
+    public bool isOn = false;
     
 
     // Start is called before the first frame update
     void Start() {
 
         isOn = false;
-        applyRandomProfile();
+        foreach (var volume in allPostProcessingVolumes) {
+            volume.enabled = false;
+        }
+        //applyRandomProfile();
     }
 
     
     public void applyRandomProfile() {
+        //isOn = true;
 
-        foreach (var volume in allPostProcessingVolumes) {
-            volume.enabled = false;
-        }
+        
 
 
         int randomIndex = Random.Range(0, allPostProcessingVolumes.Length);
@@ -40,9 +42,8 @@ public class postProcessCameraController : MonoBehaviour {
         Debug.Log(randomVolume);
         masterPostVolume = randomVolume;
 
-        
-        
-        isOn = true;
+
+        //isOn = false;
 
     }
     
