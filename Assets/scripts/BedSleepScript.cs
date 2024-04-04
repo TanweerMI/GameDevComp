@@ -10,11 +10,13 @@ public class BedSleepScript : MonoBehaviour
     public postProcessCameraController postController;
 
     public float fadeDuration = 2f;
-    public float currentDuration = 2f;
+    public float currentDuration;
     public bool isSleeping;
 
     // Start is called before the first frame update
     void Start() {
+        currentDuration = fadeDuration;
+
         if (interactionBool == null) {
             interactionBool = FindObjectOfType<InteractScript>();
         }
