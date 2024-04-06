@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 7984867921813630589}
   - component: {fileID: 4511515792399643341}
   - component: {fileID: 6723178484740384228}
+  - component: {fileID: 1032034761038206627}
   m_Layer: 0
-  m_Name: Fruit
-  m_TagString: Consumable
+  m_Name: Fruit2
+  m_TagString: Stackable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -123,3 +124,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.13680786
+--- !u!114 &1032034761038206627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4131958551647776740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1b5da06a7d79654089d316b83f40df8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fruit1: 0
+  fruit2: 1
+  nitrogenExtractor: 0
+  transpirator: 0
+  backPack: 0
+  shovel: 0
+  stackable: 1
+  placeable: 0

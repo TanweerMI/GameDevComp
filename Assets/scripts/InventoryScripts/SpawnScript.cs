@@ -14,7 +14,7 @@ public class SpawnScript : MonoBehaviour
 
     public void SpawnDroppedItem()
     {
-        Vector2 playerPos = new Vector2(player.rb.transform.position.x, player.rb.transform.position.y + 1.2f);
+        Vector2 playerPos = new Vector2(player.rb.transform.position.x, player.rb.transform.position.y + 2f);
         Instantiate(item, playerPos, Quaternion.identity);
     }
 }

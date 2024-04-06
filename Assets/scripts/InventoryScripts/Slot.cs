@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 
 public class Slot : MonoBehaviour
@@ -9,7 +10,7 @@ public class Slot : MonoBehaviour
 
     private void Update()
     {
-        if (transform.childCount <= 1)
+        if (transform.childCount <= 0)
         {
             inventory.isFull[i] = false;
         }
@@ -19,11 +20,10 @@ public class Slot : MonoBehaviour
     {
         foreach (Transform child in transform)
         {
-            if (child.CompareTag("Consumable"))
-            {
-                child.GetComponent<SpawnScript>().SpawnDroppedItem();
-                GameObject.Destroy(child.gameObject);
-            }
+
+            child.GetComponent<SpawnScript>().SpawnDroppedItem();
+            Destroy(child.gameObject);
         }
+
     }
 }
