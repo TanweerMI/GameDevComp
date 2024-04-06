@@ -41,5 +41,7 @@ public class NitrogenatorInteraction : MonoBehaviour {
 
     public void isPlacing() {
         isPlacingObject = true;
-	}
+        inputManager.gameObject.active = true;
+        placingSystem.gameObject.active = true;
+    }
 }

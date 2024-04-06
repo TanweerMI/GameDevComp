@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2057311973644401326}
   - component: {fileID: 7867294996870637106}
   - component: {fileID: 339042913964515269}
+  - component: {fileID: 8017482093150176646}
   m_Layer: 0
   m_Name: nitrogenObject
   m_TagString: Placeable
@@ -155,6 +156,22 @@ MonoBehaviour:
   shovel: 0
   stackable: 0
   placeable: 1
+--- !u!114 &8017482093150176646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374658027256970420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c783f2c5b190fac4b96567b5889307a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interaction: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+  inputManager: {fileID: 4694642871099419163, guid: c2cda990328c9164797d144757c9d1e2, type: 3}
+  placingSystem: {fileID: 6632603359102650922, guid: dd9264ecacee8a0459f9d986fcf3801f, type: 3}
+  isPlacingObject: 0
 --- !u!1001 &8808223017593326738
 PrefabInstance:
   m_ObjectHideFlags: 0
