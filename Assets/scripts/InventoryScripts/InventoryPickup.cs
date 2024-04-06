@@ -9,78 +9,89 @@ public class InventoryPickup : MonoBehaviour
     public GameObject fruitButton2;
     public GameObject nitrogenButton;
     public KeyCode keycode;
-    public bool sameLoop = false;
+    public int checking;
+    public bool pressedKey;
 
     private void Start()
     {
         inventory = GetComponent<Inventory>();
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    private void Update()
     {
-        if (other.CompareTag("Placeable"))
+        if (Input.GetKeyDown(keycode))
         {
-            for (int i = 0; i< inventory.slots.Length; i++)
+            pressedKey = true;
+        }
+        if (Input.GetKeyUp(keycode))
+        {
+            pressedKey = false;
+        }
+        checking = 0;
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if (pressedKey)
+        {
+            if (other.CompareTag("Placeable"))
             {
-                if (inventory.isFull[i] == false)
+                for (int i = 0; i < inventory.slots.Length; i++)
                 {
-                    //item can be added to inventory
-                    inventory.isFull[i] = true;
-                    Instantiate(nitrogenButton, inventory.slots[i].transform, false);
-                    Destroy(other.gameObject);
-                    break;
+                    if (checking == 0 && inventory.isFull[i] == false)
+                    {
+                        //item can be added to inventory
+                        inventory.isFull[i] = true;
+                        Instantiate(nitrogenButton, inventory.slots[i].transform, false);
+                        Destroy(other.gameObject);
+                        checking++;
+                        break;
+                    }
+                }
+            }
+            if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().fruit1 == true)
+            {
+                for (int i = 0; i < inventory.slots.Length; i++)
+                {
+                    if (checking == 0 && inventory.isFull[i] == false)
+                    {
+                        inventory.isFull[i] = true;
+                        Instantiate(fruitButton1, inventory.slots[i].transform, false);
+                        checking++;
+                        Destroy(other.gameObject);
+                        break;
+                    }
+                    else if (checking == 0 && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().fruit1 == true)
+                    {
+                        Instantiate(fruitButton1, inventory.slots[i].transform, false);
+                        Destroy(other.gameObject);
+                        checking++;
+                        break;
+                    }
+                }
+            }
+            if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().fruit2 == true)
+            {
+                for (int i = 0; i < inventory.slots.Length; i++)
+                {
+                    if (checking == 0 && inventory.isFull[i] == false)
+                    {
+                        inventory.isFull[i] = true;
+                        Instantiate(fruitButton2, inventory.slots[i].transform, false);
+                        checking++;
+                        Destroy(other.gameObject);
+                        break;
+                    }
+                    else if (checking == 0 && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().fruit2 == true)
+                    {
+                        Instantiate(fruitButton2, inventory.slots[i].transform, false);
+                        Destroy(other.gameObject);
+                        checking++;
+                        break;
+                    }
                 }
             }
         }
-        if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().fruit1 == true)
-        {
-            for (int i = 0; i < inventory.slots.Length; i++)
-            {
-                if (inventory.isFull[i] == false)
-                {
-                    inventory.isFull[i] = true;
-                    Instantiate(fruitButton1, inventory.slots[i].transform, false);
-                    sameLoop = true;
-                    Destroy(other.gameObject);
-                    break;
-                }
-                else if (sameLoop == false && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().fruit1 == true)
-                {
-                    Instantiate(fruitButton1, inventory.slots[i].transform, false);
-                    Destroy(other.gameObject);
-                    break;
-                }
-                if (sameLoop == true)
-                {
-                    break;
-                }
-                //set sameLoop to true or something
-            }
-        }
-        if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().fruit2 == true)
-        {
-            for (int i = 0; i < inventory.slots.Length; i++)
-            {
-                sameLoop = false;
-                if (inventory.isFull[i] == false)
-                {
-                    inventory.isFull[i] = true;
-                    Instantiate(fruitButton2, inventory.slots[i].transform, false);
-                    sameLoop = true;
-                    Destroy(other.gameObject);
-                    break;
-                }
-                else if (sameLoop == false && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().fruit2 == true)
-                {
-                    Instantiate(fruitButton2, inventory.slots[i].transform, false);
-                    Destroy(other.gameObject);
-                    break;
-                }
-                if (sameLoop == true)
-                {
-                    break;
-                }
-            }
-        }
+
     }
 }
