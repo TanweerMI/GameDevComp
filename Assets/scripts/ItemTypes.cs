@@ -13,4 +13,12 @@ public class ItemTypes : MonoBehaviour
 
     public bool stackable;
     public bool placeable;
+
+    public GameObject item;
+    public PlayerMovement player;
+
+    private void Start()
+    {
+        player = FindAnyObjectByType<PlayerMovement>();
+    }
 }

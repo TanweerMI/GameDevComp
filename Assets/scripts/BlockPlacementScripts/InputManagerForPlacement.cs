@@ -13,9 +13,13 @@ public class InputManagerForPlacement : MonoBehaviour {
     LayerMask placementLayerMask;
 
     public GameObject objectToPlace;
+    public NitrogenatorInteraction nitrogenator;
     public string tagObjectToPlace;
 
-    public int placedCount = 0;
+    private void Start()
+    {
+        sceneCamera = Camera.main;
+    }
 
     public Vector3 getSelectedMapPos() {
         Vector3 mousePos = Input.mousePosition;
@@ -36,23 +40,13 @@ public class InputManagerForPlacement : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        if (Input.GetMouseButtonDown(0)) { // 0 is the left mouse button
+        nitrogenator = FindFirstObjectByType<NitrogenatorInteraction>();
+
+        if (Input.GetMouseButtonDown(0) && nitrogenator.isPlacingObject) { // 0 is the left mouse button
             Vector3 placePosition = getSelectedMapPos();
             // Instantiate the object at the calculated position
             Instantiate(objectToPlace, placePosition, Quaternion.identity);
-
-            placedCount++;
-        }
-
-        else if (Input.GetMouseButtonDown(1)) // Right mouse button
-        {
-            Vector3 worldPosition = getSelectedMapPos();
-            RaycastHit2D hit = Physics2D.Raycast(worldPosition, -Vector2.up, Mathf.Infinity, placementLayerMask);
-            if (hit.collider != null && hit.collider.CompareTag(tagObjectToPlace)) {
-                Destroy(hit.collider.gameObject);
-
-                placedCount--;
-            }
+            nitrogenator.onPlacing();
         }
     }
 }
