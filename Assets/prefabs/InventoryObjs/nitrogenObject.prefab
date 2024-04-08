@@ -153,6 +153,7 @@ MonoBehaviour:
   transpirator: 0
   backPack: 0
   shovel: 0
+  waterDrinkThingy: 0
   stackable: 0
   placeable: 1
   item: {fileID: 0}

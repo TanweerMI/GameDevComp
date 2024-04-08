@@ -14,7 +14,6 @@ public class InputManagerForPlacement : MonoBehaviour {
 
     public GameObject objectToPlace;
     public NitrogenatorInteraction nitrogenator;
-    public string tagObjectToPlace;
 
     private void Start()
     {
@@ -45,7 +44,8 @@ public class InputManagerForPlacement : MonoBehaviour {
         if (Input.GetMouseButtonDown(0) && nitrogenator.isPlacingObject) { // 0 is the left mouse button
             Vector3 placePosition = getSelectedMapPos();
             // Instantiate the object at the calculated position
-            Instantiate(objectToPlace, placePosition, Quaternion.identity);
+            GameObject instanciatedObject = Instantiate(objectToPlace, placePosition, Quaternion.identity);
+            instanciatedObject.gameObject.tag = "Placed";
             nitrogenator.onPlacing();
         }
     }

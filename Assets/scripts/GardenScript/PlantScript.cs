@@ -10,6 +10,8 @@ public class PlantScript : MonoBehaviour
     public UnityEvent interactAction;
     public GameObject currentPlant;
 
+    public bool isWatering = false;
+
     // Update is called once per frame
     void Update()
     {
