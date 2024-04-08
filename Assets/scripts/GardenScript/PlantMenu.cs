@@ -36,9 +36,13 @@ public class PlantMenu : MonoBehaviour
         {
             currentPlant = plantScript1.currentPlant;
         }
-        if (plantScript2.currentPlant != null)
+        else if (plantScript2.currentPlant != null)
         {
             currentPlant = plantScript2.currentPlant;
+        }
+        else
+        {
+            currentPlant = null;
         }
     }
 

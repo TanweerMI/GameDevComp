@@ -9,10 +9,17 @@ public class PlantScript : MonoBehaviour
     public KeyCode interactKey;
     public UnityEvent interactAction;
     public GameObject currentPlant;
+    public BedSleepScript bedSleep;
 
-    public bool isWatering = false;
+    public bool isWatered;
+    public bool hasSlept;
 
-    // Update is called once per frame
+
+    private void Start()
+    {
+        bedSleep = FindAnyObjectByType<BedSleepScript>();
+    }
+
     void Update()
     {
         if (isInRange)
@@ -21,6 +28,11 @@ public class PlantScript : MonoBehaviour
             {
                 interactAction.Invoke();
             }
+        }
+        if (bedSleep.isSleeping)
+        {
+            //add growth here
+            isWatered = false;
         }
     }
 

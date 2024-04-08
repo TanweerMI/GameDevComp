@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 6345752162033463838}
   m_Layer: 5
   m_Name: nitrogenImage
-  m_TagString: Stackable
+  m_TagString: Placeable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -167,6 +167,7 @@ MonoBehaviour:
   transpirator: 0
   backPack: 0
   shovel: 0
+  waterDrinkThingy: 0
   stackable: 0
   placeable: 1
   item: {fileID: 1374658027256970420, guid: c0c4a68a52107f44089b987c138e307c, type: 3}
