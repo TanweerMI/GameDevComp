@@ -8,6 +8,8 @@ public class InventoryPickup : MonoBehaviour
     public GameObject fruitButton1;
     public GameObject fruitButton2;
     public GameObject nitrogenButton;
+    public GameObject waterDrinkButton;
+
     public KeyCode keycode;
     public int checking;
     public bool pressedKey;
@@ -34,6 +36,8 @@ public class InventoryPickup : MonoBehaviour
     {
         if (pressedKey)
         {
+
+            //NON STACKABLE OBJECTS
             if (other.CompareTag("Placeable"))
             {
                 for (int i = 0; i < inventory.slots.Length; i++)
@@ -49,6 +53,9 @@ public class InventoryPickup : MonoBehaviour
                     }
                 }
             }
+
+
+            //STACKABLE OBJECTS
             if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().fruit1 == true)
             {
                 for (int i = 0; i < inventory.slots.Length; i++)
@@ -70,6 +77,8 @@ public class InventoryPickup : MonoBehaviour
                     }
                 }
             }
+
+
             if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().fruit2 == true)
             {
                 for (int i = 0; i < inventory.slots.Length; i++)
@@ -91,6 +100,28 @@ public class InventoryPickup : MonoBehaviour
                     }
                 }
             }
+
+
+            //water drink thingy
+            if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().waterDrinkThingy == true) {
+                for (int i = 0; i < inventory.slots.Length; i++) {
+                    if (checking == 0 && inventory.isFull[i] == false) {
+                        inventory.isFull[i] = true;
+                        Instantiate(waterDrinkButton, inventory.slots[i].transform, false);
+                        checking++;
+                        Destroy(other.gameObject);
+                        break;
+                    }
+                    else if (checking == 0 && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().fruit1 == true) {
+                        Instantiate(waterDrinkButton, inventory.slots[i].transform, false);
+                        Destroy(other.gameObject);
+                        checking++;
+                        break;
+                    }
+                }
+            }
+
+
         }
 
     }
