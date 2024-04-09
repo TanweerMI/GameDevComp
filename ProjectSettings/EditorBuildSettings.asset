@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/StartMenu.unity
+    guid: dd279c7909cb81b4a91c13aabf8ccd4d
+  - enabled: 1
     path: Assets/Scenes/StartingFade.unity
     guid: c72de7be896b9744cab5f7259451fafe
   - enabled: 1

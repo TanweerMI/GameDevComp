@@ -29,24 +29,25 @@ public class postProcessCameraController : MonoBehaviour {
     }
 
     
-    public void applyRandomProfile() {
+    public PostProcessVolume applyRandomProfile() {
         //isOn = true;
-
-        
-
 
         int randomIndex = Random.Range(0, allPostProcessingVolumes.Length);
         PostProcessVolume randomVolume = allPostProcessingVolumes[randomIndex];
         randomVolume.enabled = true;
 
-        Debug.Log(randomVolume);
         masterPostVolume = randomVolume;
+        Debug.Log(randomVolume);
+        Debug.Log(masterPostVolume.tag);
 
+        return masterPostVolume;
 
+        //to go back to original, make it a void function and remove return masterpostvolume
         //isOn = false;
 
     }
-    
+
+
 
 
 
