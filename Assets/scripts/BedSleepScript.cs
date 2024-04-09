@@ -54,7 +54,7 @@ public class BedSleepScript : MonoBehaviour
                 
                 //post processing
                 postController.applyRandomProfile();
-
+                
             }
             
         }

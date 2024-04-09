@@ -1,0 +1,81 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.PostProcessing;
+
+public class WeatherAffecting : MonoBehaviour {
+
+    
+    public postProcessCameraController pVol;
+    public float decRate = 5f;
+    private float startingBarValue = 100f;
+
+    public ProgressBar thirstBar;
+    public ProgressBar oxygenBar;
+    public ProgressBar hungerBar;
+    public ProgressBar healthBar;
+
+    public bool isInCold;
+    public bool isInHot;
+
+    
+    private void OnTriggerExit2D(Collider2D collision) {
+		if (collision.tag == "Player") {
+
+            if (pVol.isCold) {
+                Debug.Log("COLD");
+
+                isInCold = true;
+                isInHot = false;
+
+			}
+
+            else if (pVol.isHot) {
+                Debug.Log("HOT");
+
+                isInCold = false;
+                isInHot = true;
+
+            }
+            //normal weather
+            else {
+                isInCold = false;
+                isInHot = false;
+            }
+            
+		}
+	}
+
+	private void OnTriggerEnter2D(Collider2D collision) {
+        if (collision.tag == "Player") {
+            isInHot = false;
+            isInCold = false;
+        }
+    }
+
+	private void Start() {
+        thirstBar.BarValue = startingBarValue;
+        oxygenBar.BarValue = startingBarValue;
+        healthBar.BarValue = startingBarValue;
+        hungerBar.BarValue = startingBarValue;
+
+	}
+
+	// Update is called once per frame
+	void Update() {
+        if (pVol == null) {
+            pVol = FindObjectOfType<postProcessCameraController>();
+        }
+
+
+        if (isInCold) {
+            oxygenBar.BarValue -= decRate * Time.deltaTime;
+            Debug.Log("Oxygen: " + oxygenBar.BarValue);
+        }
+        else if (isInHot) {
+            thirstBar.BarValue -= decRate * Time.deltaTime;
+            Debug.Log("Thirst: " + thirstBar.BarValue);
+        }
+    }
+}

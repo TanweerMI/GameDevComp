@@ -15,43 +15,70 @@ public class postProcessCameraController : MonoBehaviour {
 
     public PostProcessVolume masterPostVolume;
     public PostProcessVolume[] allPostProcessingVolumes;
+
     public bool isOn = false;
+
+    public bool isHot = false;
+    public bool isCold = false;
     
 
     // Start is called before the first frame update
     void Start() {
 
         isOn = false;
+        //disable all volumes in the starting of the screen
         foreach (var volume in allPostProcessingVolumes) {
             volume.enabled = false;
         }
         //applyRandomProfile();
     }
 
+
     
     public void applyRandomProfile() {
         //isOn = true;
 
-        
-
-
         int randomIndex = Random.Range(0, allPostProcessingVolumes.Length);
-        PostProcessVolume randomVolume = allPostProcessingVolumes[randomIndex];
-        randomVolume.enabled = true;
+        for (int i = 0; i < allPostProcessingVolumes.Length; i++) {
+            // Disable all volumes bwfoew enabling
+            allPostProcessingVolumes[i].enabled = false;
+        }
 
-        Debug.Log(randomVolume);
-        masterPostVolume = randomVolume;
+        //probability of the weather being normal and other ones
+        int randomNumber = Random.Range(1, 7);
 
+        //normal weather has more prority than the other ones
+        if (randomNumber >= 1 && randomNumber <= 4) {
+            for (int i = 0; i < allPostProcessingVolumes.Length; i++) {
+                //disable everything
+                //NORMAL WEATHER
+                allPostProcessingVolumes[i].enabled = false;
+                Debug.Log("normal weather");
+                isHot = false;
+                isCold = false;
+            }
+        }
+        else {
+            //enable only that one
+            PostProcessVolume randomVolume = allPostProcessingVolumes[randomIndex];
+            randomVolume.enabled = true;
+
+            masterPostVolume = randomVolume;
+            Debug.Log(randomVolume);
+        }
+
+        if (masterPostVolume.CompareTag("cold")) {
+            isCold = true;
+            isHot = false;
+
+        }
+        else if (masterPostVolume.CompareTag("hot")) {
+            isHot = true;
+            isCold = false;
+        }
 
         //isOn = false;
 
     }
-    
 
-
-
-    // Update is called once per frame
-    void Update() {
-        
-    }
 }

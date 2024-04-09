@@ -9,6 +9,8 @@ TagManager:
   - Stackable
   - Placeable
   - Placed
+  - hot
+  - cold
   layers:
   - Default
   - TransparentFX
