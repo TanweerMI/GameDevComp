@@ -46,7 +46,7 @@ public class ProgressBar : MonoBehaviour
         }
     }
 
-        
+
 
     private void Awake()
     {
@@ -55,7 +55,15 @@ public class ProgressBar : MonoBehaviour
         txtTitle = transform.Find("Text").GetComponent<Text>();
         barBackground = transform.Find("BarBackground").GetComponent<Image>();
         audiosource = GetComponent<AudioSource>();
+
+        // Set size for the progress bar and background
+        RectTransform barRectTransform = bar.GetComponent<RectTransform>();
+        barRectTransform.sizeDelta = new Vector2(80, 20);
+
+        RectTransform barBackgroundRectTransform = barBackground.GetComponent<RectTransform>();
+        barBackgroundRectTransform.sizeDelta = new Vector2(80, 20);
     }
+
 
     private void Start()
     {
@@ -65,13 +73,18 @@ public class ProgressBar : MonoBehaviour
         txtTitle.fontSize = TitleFontSize;
 
         bar.color = BarColor;
-        barBackground.color = BarBackGroundColor; 
+        barBackground.color = BarBackGroundColor;
         barBackground.sprite = BarBackGroundSprite;
 
         UpdateValue(barValue);
 
+        // Reset the anchored position of the text
+        RectTransform txtRectTransform = txtTitle.GetComponent<RectTransform>();
 
+        // Set the anchored position to its default position
+        txtRectTransform.anchoredPosition = Vector2.zero;
     }
+
 
     void UpdateValue(float val)
     {
