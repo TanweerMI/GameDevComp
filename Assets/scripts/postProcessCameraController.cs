@@ -26,11 +26,13 @@ public class postProcessCameraController : MonoBehaviour {
     void Start() {
 
         isOn = false;
+        //disable all volumes in the starting of the screen
         foreach (var volume in allPostProcessingVolumes) {
             volume.enabled = false;
         }
         //applyRandomProfile();
     }
+
 
     
     public void applyRandomProfile() {
@@ -38,55 +40,45 @@ public class postProcessCameraController : MonoBehaviour {
 
         int randomIndex = Random.Range(0, allPostProcessingVolumes.Length);
         for (int i = 0; i < allPostProcessingVolumes.Length; i++) {
-            // Disable all volumes 
+            // Disable all volumes bwfoew enabling
             allPostProcessingVolumes[i].enabled = false;
         }
 
-        //enable only that one
-        PostProcessVolume randomVolume = allPostProcessingVolumes[randomIndex];
-        randomVolume.enabled = true;
+        //probability of the weather being normal and other ones
+        int randomNumber = Random.Range(1, 7);
 
-        masterPostVolume = randomVolume;
-        Debug.Log(randomVolume);
-        //Debug.Log(masterPostVolume.tag);
+        //normal weather has more prority than the other ones
+        if (randomNumber >= 1 && randomNumber <= 4) {
+            for (int i = 0; i < allPostProcessingVolumes.Length; i++) {
+                //disable everything
+                //NORMAL WEATHER
+                allPostProcessingVolumes[i].enabled = false;
+                Debug.Log("normal weather");
+                isHot = false;
+                isCold = false;
+            }
+        }
+        else {
+            //enable only that one
+            PostProcessVolume randomVolume = allPostProcessingVolumes[randomIndex];
+            randomVolume.enabled = true;
 
+            masterPostVolume = randomVolume;
+            Debug.Log(randomVolume);
+        }
 
         if (masterPostVolume.CompareTag("cold")) {
             isCold = true;
             isHot = false;
 
-		}
+        }
         else if (masterPostVolume.CompareTag("hot")) {
             isHot = true;
             isCold = false;
-		}
-        
+        }
 
-
-        //PostProcessVolume returnedMaster = setProfile(masterPostVolume);
-        //Debug.Log(returnedMaster.tag);
-
-
-
-        //to go back to original, remove the function below and setProfile line and the 
-        //returnedmaster line
         //isOn = false;
 
     }
 
-
-    /*
-    //need this for referencing in the weather affecting script, i need it to set the postVolume
-    public PostProcessVolume setProfile(PostProcessVolume master) {
-        return master;
-	}
-    */
-
-
-
-
-    // Update is called once per frame
-    void Update() {
-        
-    }
 }

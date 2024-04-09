@@ -54,19 +54,7 @@ public class BedSleepScript : MonoBehaviour
                 
                 //post processing
                 postController.applyRandomProfile();
-                /*
-                if (postController.isCold) {
-                    //make hot false
-                    
-				}
-                else if (postController.isHot) {
-                    //make cold false
-				}
-                */
-
-
                 
-
             }
             
         }
