@@ -5,7 +5,8 @@ using UnityEngine;
 public class BedSleepScript : MonoBehaviour
 { 
     public InteractScript interactionBool;
-    public ObjectSpawner objectSpawner;
+    public ObjectSpawner BlueOreobjectSpawner;
+    //public ObjectSpawner OasisObjectSpawner;
     public FadeInFadeOut fadee;
     public postProcessCameraController postController;
 
@@ -20,8 +21,8 @@ public class BedSleepScript : MonoBehaviour
         if (interactionBool == null) {
             interactionBool = FindObjectOfType<InteractScript>();
         }
-        if (objectSpawner == null) {
-            objectSpawner = FindObjectOfType<ObjectSpawner>();
+        if (BlueOreobjectSpawner == null) {
+            BlueOreobjectSpawner = FindObjectOfType<ObjectSpawner>();
         }
         if (fadee == null) {
             fadee = FindObjectOfType<FadeInFadeOut>();
@@ -29,6 +30,12 @@ public class BedSleepScript : MonoBehaviour
         if (postController == null) {
             postController = FindObjectOfType<postProcessCameraController>();
 		}
+        /*
+        if (OasisObjectSpawner == null) {
+            OasisObjectSpawner = FindObjectOfType<ObjectSpawner>();
+
+        }
+        */
     }
 
     public void Update() {
@@ -47,7 +54,8 @@ public class BedSleepScript : MonoBehaviour
 
             if (currentDuration <= 0) {
                 //spawning and fade effect
-                objectSpawner.canSpawn = true;
+                BlueOreobjectSpawner.canSpawn = true;
+                //OasisObjectSpawner.canSpawn = true;
                 fadee.fadeOutt();
                 currentDuration = fadeDuration;
                 isSleeping = false;
