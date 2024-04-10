@@ -7,7 +7,7 @@ public class InventoryPickup : MonoBehaviour
     private Inventory inventory;
     public GameObject fruitButton1;
     public GameObject fruitButton2;
-    public GameObject nitrogenButton;
+    public GameObject condenserButton;
     public GameObject waterDrinkButton;
 
     public KeyCode keycode;
@@ -35,8 +35,7 @@ public class InventoryPickup : MonoBehaviour
     void OnTriggerStay2D(Collider2D other)
     {
         if (pressedKey)
-        {
-
+        {   
             //NON STACKABLE OBJECTS
             if (other.CompareTag("Placeable"))
             {
@@ -46,7 +45,7 @@ public class InventoryPickup : MonoBehaviour
                     {
                         //item can be added to inventory
                         inventory.isFull[i] = true;
-                        Instantiate(nitrogenButton, inventory.slots[i].transform, false);
+                        Instantiate(condenserButton, inventory.slots[i].transform, false);
                         Destroy(other.gameObject);
                         checking++;
                         break;
@@ -121,9 +120,6 @@ public class InventoryPickup : MonoBehaviour
                     }
                 }
             }
-
-
         }
-
     }
 }

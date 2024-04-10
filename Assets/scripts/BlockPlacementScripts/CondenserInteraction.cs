@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class NitrogenatorInteraction : MonoBehaviour {
+public class CondenserInteraction : MonoBehaviour {
 
 
     public bool isPlacingObject = false;

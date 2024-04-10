@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3324529922209620001}
   - component: {fileID: 6345752162033463838}
   m_Layer: 5
-  m_Name: nitrogenImage
+  m_Name: condenserImage
   m_TagString: Placeable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62,7 +62,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9150943, g: 0.12937583, b: 0.056114297, a: 1}
+  m_Color: {r: 0.054901958, g: 0.16798161, b: 0.9137255, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -147,7 +147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa15addae20cbec4394cdebbff3970a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item: {fileID: 1374658027256970420, guid: c0c4a68a52107f44089b987c138e307c, type: 3}
+  item: {fileID: 1374658027256970420, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
   player: {fileID: 1131206351736932371, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
 --- !u!114 &3324529922209620001
 MonoBehaviour:
@@ -163,15 +163,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fruit1: 0
   fruit2: 0
-  nitrogenExtractor: 1
-  transpirator: 0
+  nitrogenExtractor: 0
+  transpirator: 1
   backPack: 0
-  shovel: 0
   waterDrinkThingy: 0
   stackable: 0
   placeable: 1
-  item: {fileID: 1374658027256970420, guid: c0c4a68a52107f44089b987c138e307c, type: 3}
-  player: {fileID: 0}
+  item: {fileID: 1374658027256970420, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
 --- !u!114 &6345752162033463838
 MonoBehaviour:
   m_ObjectHideFlags: 0

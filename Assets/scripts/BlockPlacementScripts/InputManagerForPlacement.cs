@@ -13,7 +13,7 @@ public class InputManagerForPlacement : MonoBehaviour {
     LayerMask placementLayerMask;
 
     public GameObject objectToPlace;
-    public NitrogenatorInteraction nitrogenator;
+    public CondenserInteraction condenser;
 
     private void Start()
     {
@@ -39,14 +39,14 @@ public class InputManagerForPlacement : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        nitrogenator = FindFirstObjectByType<NitrogenatorInteraction>();
+        condenser = FindObjectOfType<CondenserInteraction>();
 
-        if (Input.GetMouseButtonDown(0) && nitrogenator.isPlacingObject) { // 0 is the left mouse button
+        if (Input.GetMouseButtonDown(0) && condenser.isPlacingObject) { // 0 is the left mouse button
             Vector3 placePosition = getSelectedMapPos();
             // Instantiate the object at the calculated position
             GameObject instanciatedObject = Instantiate(objectToPlace, placePosition, Quaternion.identity);
             instanciatedObject.gameObject.tag = "Placed";
-            nitrogenator.onPlacing();
+            condenser.onPlacing();
         }
     }
 }
