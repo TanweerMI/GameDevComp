@@ -102,7 +102,7 @@ public class InventoryPickup : MonoBehaviour
 
 
             //water drink thingy
-            if (other.CompareTag("Stackable") && other.GetComponent<ItemTypes>().waterDrinkThingy == true) 
+            if (other.GetComponent<ItemTypes>().waterDrinkThingy == true) 
             {
                 for (int i = 0; i < inventory.slots.Length; i++) {
                     if (checking == 0 && inventory.isFull[i] == false) {
@@ -110,12 +110,6 @@ public class InventoryPickup : MonoBehaviour
                         Instantiate(waterDrinkButton, inventory.slots[i].transform, false);
                         checking++;
                         Destroy(other.gameObject);
-                        break;
-                    }
-                    else if (checking == 0 && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().waterDrinkThingy == true) {
-                        Instantiate(waterDrinkButton, inventory.slots[i].transform, false);
-                        Destroy(other.gameObject);
-                        checking++;
                         break;
                     }
                 }

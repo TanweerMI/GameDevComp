@@ -166,12 +166,10 @@ MonoBehaviour:
   nitrogenExtractor: 0
   transpirator: 0
   backPack: 0
-  shovel: 0
   waterDrinkThingy: 1
-  stackable: 1
+  stackable: 0
   placeable: 0
   item: {fileID: 4131958551647776740, guid: ac2cb18df3567804497b6e0cd1388156, type: 3}
-  player: {fileID: 0}
 --- !u!114 &5021278248336639131
 MonoBehaviour:
   m_ObjectHideFlags: 0

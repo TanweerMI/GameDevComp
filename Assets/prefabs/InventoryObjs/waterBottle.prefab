@@ -141,9 +141,7 @@ MonoBehaviour:
   nitrogenExtractor: 0
   transpirator: 0
   backPack: 0
-  shovel: 0
   waterDrinkThingy: 1
-  stackable: 1
+  stackable: 0
   placeable: 0
   item: {fileID: 0}
-  player: {fileID: 0}
