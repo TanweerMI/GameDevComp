@@ -202,6 +202,11 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1490973, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &59198374 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3585598089026491842, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
+  m_PrefabInstance: {fileID: 1828288887}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &77490166
 GameObject:
   m_ObjectHideFlags: 0
@@ -268,7 +273,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &119329638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1328,7 +1333,7 @@ Transform:
   m_GameObject: {fileID: 212805585}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.72, y: 1.86, z: 0.9408886}
+  m_LocalPosition: {x: 2.72, y: 0.41, z: 0.9408886}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2536,7 +2541,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &505610881
 Transform:
   m_ObjectHideFlags: 0
@@ -4817,13 +4822,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectToSpawn:
-  - {fileID: 0}
+  - {fileID: 59198374}
   - {fileID: 6832487052154422926}
   canSpawn: 0
-  spawnPosJitter: {x: 80, y: 50}
+  spawnPosJitter: {x: -245, y: 211}
   howManyToSpawn: 20
   exclusionZoneCenter: {x: 0, y: 0}
-  exclusionZoneSize: {x: 20, y: 20}
+  exclusionZoneSize: {x: 40, y: 40}
 --- !u!4 &967627151
 Transform:
   m_ObjectHideFlags: 0
@@ -9132,7 +9137,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1937090881
 MonoBehaviour:
   m_ObjectHideFlags: 0
