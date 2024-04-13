@@ -9,8 +9,13 @@ public class BedSleepScript : MonoBehaviour
     //public ObjectSpawner OasisObjectSpawner;
     public FadeInFadeOut fadee;
     public postProcessCameraController postController;
+    public ProgressBar hungerBar;
+    public ProgressBar thirstBar;
+    public ProgressBar oxyBar;
 
     public float fadeDuration = 2f;
+    public float barDec = 5f;
+
     public float currentDuration;
     public bool isSleeping;
 
@@ -62,7 +67,15 @@ public class BedSleepScript : MonoBehaviour
                 
                 //post processing
                 postController.applyRandomProfile();
-                
+
+                oxyBar.BarValue = 100f;
+
+                /*
+                thirstBar.BarValue -= barDec;
+                hungerBar.BarValue -= barDec;
+                Debug.Log(thirstBar.BarValue);
+                Debug.Log(hungerBar.BarValue);
+                */
             }
             
         }

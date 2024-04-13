@@ -874,6 +874,7 @@ GameObject:
   m_Component:
   - component: {fileID: 189834603}
   - component: {fileID: 189834602}
+  - component: {fileID: 189834604}
   m_Layer: 0
   m_Name: Garden
   m_TagString: Untagged
@@ -950,6 +951,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &189834604
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189834601}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.07368517, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 4.72, y: 5.28}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 3.1620173, y: 5.28}
+  m_EdgeRadius: 0
 --- !u!1 &206008724
 GameObject:
   m_ObjectHideFlags: 0
@@ -2541,7 +2588,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &505610881
 Transform:
   m_ObjectHideFlags: 0
@@ -6450,7 +6497,11 @@ MonoBehaviour:
   BlueOreobjectSpawner: {fileID: 0}
   fadee: {fileID: 0}
   postController: {fileID: 0}
+  hungerBar: {fileID: 1921785072}
+  thirstBar: {fileID: 1372885766}
+  oxyBar: {fileID: 712183463}
   fadeDuration: 2
+  barDec: 5
   currentDuration: 2
   isSleeping: 0
 --- !u!4 &1299280876
@@ -6695,7 +6746,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pVol: {fileID: 1299280877}
-  decRate: 5
+  oxyDecRate: 5
+  thirstINDecRate: 1
+  thirstOUTDecRate: 1.1
+  hungerDecRate: 1.4
+  healthDecRate: 1
+  OxyStartVal: 100
+  ThirstStartVal: 100
+  HungerStartVal: 100
+  HealthStartVal: 100
   thirstBar: {fileID: 1372885766}
   oxygenBar: {fileID: 712183463}
   hungerBar: {fileID: 1921785072}
@@ -7159,9 +7218,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textComponent: {fileID: 446047241}
   lines:
-  - chippi chippi chappa chappa
-  - doo doo doo doo
-  textSpeed: 1
+  - the fire
+  - it destroyed the garden...
+  textSpeed: 1.5
+  enabled: 0
 --- !u!1 &1491362219
 GameObject:
   m_ObjectHideFlags: 0
@@ -7310,7 +7370,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1518970660
 Transform:
   m_ObjectHideFlags: 0
