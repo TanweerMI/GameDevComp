@@ -7770,6 +7770,9 @@ MonoBehaviour:
   oxyBar: {fileID: 712183463}
   fadeDuration: 2
   barDec: 5
+  oxyBarVal: 100
+  oasisTag: oasisDest
+  oreTag: OreDest
   currentDuration: 2
   isSleeping: 0
 --- !u!4 &1299280876
@@ -8020,7 +8023,7 @@ MonoBehaviour:
   norOxyDecRate: 1
   norHungerDecRate: 0.3
   norThirsDecRate: 0.3
-  OxyStartVal: 100
+  OxyStartVal: 10
   ThirstStartVal: 100
   HungerStartVal: 100
   HealthStartVal: 100
