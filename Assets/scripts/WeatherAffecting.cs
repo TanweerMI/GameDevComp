@@ -9,7 +9,10 @@ public class WeatherAffecting : MonoBehaviour {
     
     public postProcessCameraController pVol;
     public float decRate = 5f;
-    private float startingBarValue = 100f;
+    public float OxyStartVal = 100f;
+    public float ThirstStartVal = 100f;
+    public float HungerStartVal = 100f;
+    public float HealthStartVal = 100f;
 
     public ProgressBar thirstBar;
     public ProgressBar oxygenBar;
@@ -55,10 +58,10 @@ public class WeatherAffecting : MonoBehaviour {
     }
 
 	private void Start() {
-        thirstBar.BarValue = startingBarValue;
-        oxygenBar.BarValue = startingBarValue;
-        healthBar.BarValue = startingBarValue;
-        hungerBar.BarValue = startingBarValue;
+        thirstBar.BarValue = ThirstStartVal;
+        oxygenBar.BarValue = OxyStartVal;
+        healthBar.BarValue = HealthStartVal;
+        hungerBar.BarValue = HungerStartVal;
 
 	}
 
@@ -68,7 +71,6 @@ public class WeatherAffecting : MonoBehaviour {
             pVol = FindObjectOfType<postProcessCameraController>();
         }
 
-
         if (isInCold) {
             oxygenBar.BarValue -= decRate * Time.deltaTime;
             Debug.Log("Oxygen: " + oxygenBar.BarValue);
@@ -77,5 +79,10 @@ public class WeatherAffecting : MonoBehaviour {
             thirstBar.BarValue -= decRate * Time.deltaTime;
             Debug.Log("Thirst: " + thirstBar.BarValue);
         }
+
+        if (thirstBar.BarValue <= 0f && oxygenBar.BarValue <= 0f) {
+            healthBar.BarValue -= decRate * Time.deltaTime;
+            Debug.Log("Health: " + healthBar.BarValue);
+		}
     }
 }
