@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.SceneManagement;
 
 public class WeatherAffecting : MonoBehaviour {
 
     
     public postProcessCameraController pVol;
+    public int restartBuildIndexl = 3;
 
     [Header("RATES - OXYGEN")]
     public float coldOxyDecRate = 1f; //more fast, in cold environment
@@ -129,6 +131,9 @@ public class WeatherAffecting : MonoBehaviour {
         if (thirstBar.BarValue <= 0f || oxygenBar.BarValue <= 0f || hungerBar.BarValue <= 0f) {
             healthBar.BarValue -= healthDecRate * Time.deltaTime;
             Debug.Log("Health: " + healthBar.BarValue);
+		}
+        if (healthBar.BarValue <= 0f) {
+            SceneManager.LoadScene(restartBuildIndexl);
 		}
     }
 }
