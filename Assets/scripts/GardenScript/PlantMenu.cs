@@ -14,16 +14,19 @@ public class PlantMenu : MonoBehaviour
     public GameObject plant1;
     public GameObject plant2;
     public GameObject currentPlant;
+    public GameObject instantiated;
 
     public float prevSpeed;
 
     PlantScript plantScript1;
     PlantScript plantScript2;
+    InventoryPickup inventory;
     PlayerMovement playerMovement;
 
     void Start()
     {
         menu.SetActive(false);
+        inventory = player.GetComponent<InventoryPickup>();
         playerMovement = player.GetComponent<PlayerMovement>();
         plantScript1 = plant1.GetComponent<PlantScript>();
         plantScript2 = plant2.GetComponent<PlantScript>();
@@ -32,18 +35,7 @@ public class PlantMenu : MonoBehaviour
 
     private void Update()
     {
-        if (plantScript1.currentPlant != null)
-        {
-            currentPlant = plantScript1.currentPlant;
-        }
-        else if (plantScript2.currentPlant != null)
-        {
-            currentPlant = plantScript2.currentPlant;
-        }
-        else
-        {
-            currentPlant = null;
-        }
+        currentPlant = inventory.currentPlant;
     }
 
     public void OnButtonPress()
@@ -60,30 +52,35 @@ public class PlantMenu : MonoBehaviour
 
     public void ChoiceSelection1()
     {
-        Instantiate(bushyPlant, currentPlant.transform.position, currentPlant.transform.rotation);
+        instantiated = Instantiate(bushyPlant, currentPlant.transform.position, currentPlant.transform.rotation);
+        Destroy(currentPlant);
         XButton();
     }
 
     public void ChoiceSelection2()
     {
-        Instantiate(foodPlant1, currentPlant.transform.position, currentPlant.transform.rotation);
+        instantiated = Instantiate(foodPlant1, currentPlant.transform.position, currentPlant.transform.rotation);
+        Destroy(currentPlant);
         XButton();
     }
 
     public void ChoiceSelection3()
     {
-        Instantiate(foodPlant2, currentPlant.transform.position, currentPlant.transform.rotation);
+        instantiated = Instantiate(foodPlant2, currentPlant.transform.position, currentPlant.transform.rotation);
+        Destroy(currentPlant);
         XButton();
     }
 
     public void ChoiceSelection4()
     {
-        Instantiate(aloeVera, currentPlant.transform.position, currentPlant.transform.rotation);
+        instantiated = Instantiate(aloeVera, currentPlant.transform.position, currentPlant.transform.rotation);
+        Destroy(currentPlant);
         XButton();
     }
     public void ChoiceSelection5()
     {
-        Instantiate(jutePlant, currentPlant.transform.position, currentPlant.transform.rotation);
+        instantiated = Instantiate(jutePlant, currentPlant.transform.position, currentPlant.transform.rotation);
+        Destroy(currentPlant);
         XButton();
     }
 }

@@ -13,6 +13,11 @@ TagManager:
   - cold
   - oasisDest
   - OreDest
+  - Bushy
+  - Fiber
+  - Fruit
+  - Wheat
+  - Aloe
   layers:
   - Default
   - TransparentFX

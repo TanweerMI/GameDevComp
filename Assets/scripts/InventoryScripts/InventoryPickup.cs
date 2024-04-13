@@ -11,6 +11,7 @@ public class InventoryPickup : MonoBehaviour
     public GameObject waterDrinkButton;
     public GameObject oreButton;
     public GameObject fiberButton;
+    public GameObject currentPlant;
 
     public KeyCode keycode;
     public int checking;
@@ -36,8 +37,17 @@ public class InventoryPickup : MonoBehaviour
 
     void OnTriggerStay2D(Collider2D other)
     {
+        if (other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
+        {
+            currentPlant = other.gameObject;
+        }
+        else
+        {
+            currentPlant = null;
+        }
+
         if (pressedKey)
-        {   
+        {
             //NON STACKABLE OBJECTS
             if (other.CompareTag("Placeable"))
             {
@@ -147,10 +157,12 @@ public class InventoryPickup : MonoBehaviour
             }
 
             //water drink thingy
-            if (other.GetComponent<ItemTypes>().waterDrinkThingy == true) 
+            if (other.GetComponent<ItemTypes>().waterDrinkThingy == true)
             {
-                for (int i = 0; i < inventory.slots.Length; i++) {
-                    if (checking == 0 && inventory.isFull[i] == false) {
+                for (int i = 0; i < inventory.slots.Length; i++)
+                {
+                    if (checking == 0 && inventory.isFull[i] == false)
+                    {
                         inventory.isFull[i] = true;
                         Instantiate(waterDrinkButton, inventory.slots[i].transform, false);
                         checking++;

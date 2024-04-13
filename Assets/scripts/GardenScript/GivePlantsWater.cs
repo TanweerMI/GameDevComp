@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class GivePlantsWater : MonoBehaviour 
 {
-
-
     public PlantMenu plantMenu;
     public PlantScript plantScript;
 
@@ -15,6 +13,8 @@ public class GivePlantsWater : MonoBehaviour
         plantMenu = FindObjectOfType<PlantMenu>();
         plantScript = FindAnyObjectByType<PlantScript>();
     }
+
+
 
     //get the tag of the plant and then do it
     public void feedPlants() 

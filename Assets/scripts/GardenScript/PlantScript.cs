@@ -21,6 +21,7 @@ public class PlantScript : MonoBehaviour
     private void Start()
     {
         bedSleep = FindAnyObjectByType<BedSleepScript>();
+        plantGrowth = FindAnyObjectByType<PlantGrowthLogic>();
     }
 
     void Update()
@@ -43,12 +44,10 @@ public class PlantScript : MonoBehaviour
             {
                 if (gCount == 0 && isWatered)
                 {
-                    gCount++;
                     plantGrowth.BushyS();
                 }
                 if (gCount == 1 && isWatered)
                 {
-                    gCount++;
                     plantGrowth.BushyG();
                 }
                 if (isWilted && !isWatered)
@@ -69,12 +68,10 @@ public class PlantScript : MonoBehaviour
             {
                 if (gCount == 0 && isWatered)
                 {
-                    gCount++;
                     plantGrowth.FiberS();
                 }
                 if (gCount == 1 && isWatered)
                 {
-                    gCount++;
                     plantGrowth.FiberG();
                 }
                 if (isWilted && !isWatered)

@@ -1,24 +1,29 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlantGrowthLogic : MonoBehaviour
 {
+    public GameObject[] Bushy;
 
 
     public void BushyS()
     {
-        //instantiate plant
+        Instantiate(Bushy[1], gameObject.transform.position, Quaternion.identity);
+        Destroy(gameObject);
     }
 
     public void BushyG()
     {
-        
+        Instantiate(Bushy[2], gameObject.transform.position, Quaternion.identity);
+        Destroy(gameObject);
     }
 
     public void BushyW()
     {
-
+        Instantiate(Bushy[3], gameObject.transform.position, Quaternion.identity);
+        Destroy(gameObject);
     }
 
     public void FiberS()
