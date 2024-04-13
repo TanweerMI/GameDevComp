@@ -10,6 +10,8 @@ public class ItemTypes : MonoBehaviour
     public bool transpirator;
     public bool backPack;
     public bool waterDrinkThingy;
+    public bool ores;
+    public bool fiber;
 
     public bool stackable;
     public bool placeable;
