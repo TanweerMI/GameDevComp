@@ -10,8 +10,11 @@ public class PlantScript : MonoBehaviour
     public UnityEvent interactAction;
     public GameObject currentPlant;
     public BedSleepScript bedSleep;
+    public PlantGrowthLogic plantGrowth;
 
+    public int gCount;
     public bool isWatered;
+    public bool isWilted;
     public bool hasSlept;
 
 
@@ -31,8 +34,95 @@ public class PlantScript : MonoBehaviour
         }
         if (bedSleep.isSleeping)
         {
-            //add growth here
+            if (!isWatered)
+            {
+                isWilted = true;
+            }
+
+            if (gameObject.tag == "Bushy")
+            {
+                if (gCount == 0 && isWatered)
+                {
+                    gCount++;
+                    plantGrowth.BushyS();
+                }
+                if (gCount == 1 && isWatered)
+                {
+                    gCount++;
+                    plantGrowth.BushyG();
+                }
+                if (isWilted && !isWatered)
+                {
+                    plantGrowth.BushyW();
+                }
+                if (gCount == 1 && isWilted && isWatered)
+                {
+                    plantGrowth.BushyS();
+                }
+                if (gCount == 2 && isWilted && isWatered)
+                {
+                    plantGrowth.BushyG();
+                }
+            }
+
+            if (gameObject.tag == "Fiber")
+            {
+                if (gCount == 0 && isWatered)
+                {
+                    gCount++;
+                    plantGrowth.FiberS();
+                }
+                if (gCount == 1 && isWatered)
+                {
+                    gCount++;
+                    plantGrowth.FiberG();
+                }
+                if (isWilted && !isWatered)
+                {
+                    plantGrowth.FiberW();
+                }
+                if (gCount == 1 && isWilted && isWatered)
+                {
+                    plantGrowth.FiberS();
+                    isWilted = false;
+                }
+                if (gCount == 2 && isWilted && isWatered)
+                {
+                    plantGrowth.FiberG();
+                    isWilted = false;
+                }
+            }
+
+            if (gameObject.tag == "Fruit")
+            {
+                if (gCount == 0 && isWatered)
+                {
+                    gCount++;
+                    plantGrowth.FruitS();
+                }
+                if (gCount == 1 && isWatered)
+                {
+                    gCount++;
+                    plantGrowth.FruitG();
+                }
+                if (isWilted && !isWatered)
+                {
+                    plantGrowth.FruitW();
+                }
+                if (gCount == 1 && isWilted && isWatered)
+                {
+                    plantGrowth.FruitS();
+                    isWilted = false;
+                }
+                if (gCount == 2 && isWilted && isWatered)
+                {
+                    plantGrowth.FruitG();
+                    isWilted = false;
+                }
+            }
+
             isWatered = false;
+            //add growth here
         }
     }
 
