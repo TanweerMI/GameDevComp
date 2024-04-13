@@ -2923,7 +2923,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &505610881
 Transform:
   m_ObjectHideFlags: 0
@@ -8017,7 +8017,7 @@ MonoBehaviour:
   coldOxyDecRate: 1
   hotThirstDecRate: 1
   healthDecRate: 1
-  norOxyDecRate: 0.3
+  norOxyDecRate: 1
   norHungerDecRate: 0.3
   norThirsDecRate: 0.3
   OxyStartVal: 100
