@@ -15,6 +15,9 @@ public class BedSleepScript : MonoBehaviour
 
     public float fadeDuration = 2f;
     public float barDec = 5f;
+    public float oxyBarVal = 100f;
+    public string oasisTag = "oasisDest";
+    public string oreTag = "oreDest";
 
     public float currentDuration;
     public bool isSleeping;
@@ -58,9 +61,19 @@ public class BedSleepScript : MonoBehaviour
             
 
             if (currentDuration <= 0) {
-                //spawning and fade effect
+                //destroying, spawning and fade effect
+                //finding and then deleting
+                GameObject[] oasisObjects = GameObject.FindGameObjectsWithTag(oasisTag);
+                foreach (GameObject oasisObj in oasisObjects) {
+                    Destroy(oasisObj);
+                }
+
+                GameObject[] oreObjects = GameObject.FindGameObjectsWithTag(oreTag);
+                foreach (GameObject oreObj in oreObjects) {
+                    Destroy(oreObj);
+                }
+
                 BlueOreobjectSpawner.canSpawn = true;
-                //OasisObjectSpawner.canSpawn = true;
                 fadee.fadeOutt();
                 currentDuration = fadeDuration;
                 isSleeping = false;
@@ -68,14 +81,8 @@ public class BedSleepScript : MonoBehaviour
                 //post processing
                 postController.applyRandomProfile();
 
-                oxyBar.BarValue = 100f;
-
-                /*
-                thirstBar.BarValue -= barDec;
-                hungerBar.BarValue -= barDec;
-                Debug.Log(thirstBar.BarValue);
-                Debug.Log(hungerBar.BarValue);
-                */
+                //setting bar value to original
+                oxyBar.BarValue = oxyBarVal;
             }
             
         }
@@ -83,6 +90,8 @@ public class BedSleepScript : MonoBehaviour
 
    
     public void SleepAction() {
-        isSleeping = true;
+        if (oxyBar.BarValue <= 15f) {
+            isSleeping = true;
+        }
     }
 }

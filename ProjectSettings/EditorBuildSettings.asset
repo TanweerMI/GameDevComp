@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/StartGame.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/restartScreen.unity
+    guid: 39d895ef25316504a9bb2bca12f0df1a
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

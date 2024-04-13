@@ -7770,6 +7770,9 @@ MonoBehaviour:
   oxyBar: {fileID: 712183463}
   fadeDuration: 2
   barDec: 5
+  oxyBarVal: 100
+  oasisTag: oasisDest
+  oreTag: OreDest
   currentDuration: 2
   isSleeping: 0
 --- !u!4 &1299280876
@@ -8014,12 +8017,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pVol: {fileID: 1299280877}
-  oxyDecRate: 5
-  thirstINDecRate: 1
-  thirstOUTDecRate: 1.1
-  hungerDecRate: 1.4
+  coldOxyDecRate: 1
+  hotThirstDecRate: 1
   healthDecRate: 1
-  OxyStartVal: 100
+  norOxyDecRate: 1
+  norHungerDecRate: 0.3
+  norThirsDecRate: 0.3
+  OxyStartVal: 10
   ThirstStartVal: 100
   HungerStartVal: 100
   HealthStartVal: 100
@@ -8029,8 +8033,9 @@ MonoBehaviour:
   healthBar: {fileID: 1062124596}
   isInCold: 0
   isInHot: 0
---- !u!70 &1309417315
-CapsuleCollider2D:
+  inBase: 0
+--- !u!61 &1309417315
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8063,9 +8068,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 4.81, y: 4.62}
-  m_Direction: 0
+  m_Offset: {x: 0, y: 2.18}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 5.41, y: 4.61}
+    newSize: {x: 5.41, y: 4.61}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 5.05, y: 7.71}
+  m_EdgeRadius: 0
 --- !u!1 &1348399352
 GameObject:
   m_ObjectHideFlags: 0

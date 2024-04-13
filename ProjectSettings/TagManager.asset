@@ -11,6 +11,8 @@ TagManager:
   - Placed
   - hot
   - cold
+  - oasisDest
+  - OreDest
   layers:
   - Default
   - TransparentFX
