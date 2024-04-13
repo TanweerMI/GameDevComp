@@ -9,13 +9,21 @@ public class WeatherAffecting : MonoBehaviour {
     
     public postProcessCameraController pVol;
 
-    [Header("RATES")]
-    public float oxyDecRate = 5f;
-    public float thirstINDecRate = 1f;
-    public float thirstOUTDecRate = 1f;
-    public float hungerDecRate = 1.4f;
-    public float healthDecRate = 1f;
+    [Header("RATES - OXYGEN")]
+    public float coldOxyDecRate = 1f; //more fast, in cold environment
+    //public float hotOxyDecRate = 0.5f; //less fast, in hot environment
+    
+    [Header("RATES - THIRST")]
+    //public float coldThirstDecRate = 0.5f; // less fast in cold environment
+    public float hotThirstDecRate = 1f; // more fast in hot environment
 
+    [Header("NORMAL RATES VALUES")]
+    public float healthDecRate = 1f; //health dec
+
+    public float norOxyDecRate = 1.3f;
+    public float norHungerDecRate = 1.3f;
+    public float norThirsDecRate = 1.3f;
+    
     [Header("START VALS")]
     public float OxyStartVal = 100f;
     public float ThirstStartVal = 100f;
@@ -28,10 +36,12 @@ public class WeatherAffecting : MonoBehaviour {
     public ProgressBar hungerBar;
     public ProgressBar healthBar;
 
+    [Header("Bools")]
     public bool isInCold;
     public bool isInHot;
+    public bool inBase;
 
-    
+
     private void OnTriggerExit2D(Collider2D collision) {
 		if (collision.tag == "Player") {
 
@@ -40,30 +50,40 @@ public class WeatherAffecting : MonoBehaviour {
 
                 isInCold = true;
                 isInHot = false;
+                inBase = false;
 
-			}
+
+            }
 
             else if (pVol.isHot) {
                 Debug.Log("HOT");
 
                 isInCold = false;
                 isInHot = true;
+                inBase = false;
 
             }
             //normal weather
             else {
                 isInCold = false;
                 isInHot = false;
+                inBase = false;
             }
             
 		}
 	}
 
 	private void OnTriggerEnter2D(Collider2D collision) {
+        //inside base
         if (collision.tag == "Player") {
             isInHot = false;
             isInCold = false;
+            inBase = true;
+
         }
+
+
+
     }
 
 	private void Start() {
@@ -80,25 +100,30 @@ public class WeatherAffecting : MonoBehaviour {
             pVol = FindObjectOfType<postProcessCameraController>();
         }
 
-        //OUTSIDE BASE
+        //OUTSIDE BASES
+        
+        //COLD WEATHER
         if (isInCold) {
-            //oxygen, hunger, thirst, thirstoutside
-            oxygenBar.BarValue -= oxyDecRate * Time.deltaTime;
-            hungerBar.BarValue -= hungerDecRate * Time.deltaTime;
+            oxygenBar.BarValue -= coldOxyDecRate * Time.deltaTime; //faster 
+            thirstBar.BarValue -= norThirsDecRate * Time.deltaTime; //normal
+            hungerBar.BarValue -= norHungerDecRate * Time.deltaTime; //normally
             //thirstBar.BarValue -= thirstOUTDecRate * Time.deltaTime;
             //Debug.Log("Oxygen: " + oxygenBar.BarValue);
         }
+
+        //HOT WEATHER
         else if (isInHot) {
-            //thirstbar 
-            thirstBar.BarValue -= thirstOUTDecRate * Time.deltaTime;
-            oxygenBar.BarValue -= oxyDecRate * Time.deltaTime;
-            hungerBar.BarValue -= hungerDecRate * Time.deltaTime;
+            thirstBar.BarValue -= hotThirstDecRate * Time.deltaTime; //faster 
+            oxygenBar.BarValue -= norOxyDecRate * Time.deltaTime; //normal
+            hungerBar.BarValue -= norHungerDecRate * Time.deltaTime; //normally
             //Debug.Log("Thirst: " + thirstBar.BarValue);
-        }
-        //INSIDE BASE
-        else if (!isInHot && !isInCold) {
-            hungerBar.BarValue -= hungerDecRate * Time.deltaTime;
-            thirstBar.BarValue -= thirstINDecRate * Time.deltaTime;
+        } 
+
+        //NORMAL WEATHER AND PLAYER IS OUTSIDE THE BASE, IT WILL DECREASE NORMALLY
+        else if (!isInHot && !isInCold && !inBase) { 
+            hungerBar.BarValue -= norThirsDecRate * Time.deltaTime;
+            thirstBar.BarValue -= norThirsDecRate * Time.deltaTime;
+            oxygenBar.BarValue -= norOxyDecRate * Time.deltaTime;
 		}
 
         if (thirstBar.BarValue <= 0f || oxygenBar.BarValue <= 0f || hungerBar.BarValue <= 0f) {
