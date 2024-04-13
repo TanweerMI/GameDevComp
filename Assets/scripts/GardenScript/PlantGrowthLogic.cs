@@ -8,7 +8,7 @@ public class PlantGrowthLogic : MonoBehaviour
 
     public void BushyS()
     {
-
+        //instantiate plant
     }
 
     public void BushyG()
@@ -47,6 +47,36 @@ public class PlantGrowthLogic : MonoBehaviour
     }
 
     public void FruitW()
+    {
+
+    }
+
+    public void WheatS()
+    {
+
+    }
+
+    public void WheatG()
+    {
+
+    }
+
+    public void WheatW()
+    {
+
+    }
+
+    public void AloeS()
+    {
+
+    }
+
+    public void AloeG()
+    {
+
+    }
+
+    public void AloeW()
     {
 
     }
