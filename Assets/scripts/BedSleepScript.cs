@@ -11,6 +11,7 @@ public class BedSleepScript : MonoBehaviour
     public postProcessCameraController postController;
     public ProgressBar hungerBar;
     public ProgressBar thirstBar;
+    public ProgressBar oxyBar;
 
     public float fadeDuration = 2f;
     public float barDec = 5f;
@@ -67,11 +68,14 @@ public class BedSleepScript : MonoBehaviour
                 //post processing
                 postController.applyRandomProfile();
 
+                oxyBar.BarValue = 100f;
+
+                /*
                 thirstBar.BarValue -= barDec;
                 hungerBar.BarValue -= barDec;
                 Debug.Log(thirstBar.BarValue);
                 Debug.Log(hungerBar.BarValue);
-                
+                */
             }
             
         }

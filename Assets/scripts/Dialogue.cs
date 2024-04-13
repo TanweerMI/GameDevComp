@@ -10,12 +10,15 @@ public class Dialogue : MonoBehaviour {
     public string[] lines;
     public float textSpeed;
 
+    public bool enabled;
+
     int index;
 
     // Start is called before the first frame update
     void Start() {
         textComponent.text = string.Empty;
-        startDialouge();    
+        startDialouge();
+        enabled = true;
     }
 
     // Update is called once per frame
@@ -53,8 +56,10 @@ public class Dialogue : MonoBehaviour {
             textComponent.text = string.Empty;
             StartCoroutine(typeLine());
 		}
+
         else {
             gameObject.SetActive(false);
+            enabled = false;
 		}
 	}
 }

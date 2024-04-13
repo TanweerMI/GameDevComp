@@ -8,12 +8,21 @@ public class WeatherAffecting : MonoBehaviour {
 
     
     public postProcessCameraController pVol;
-    public float decRate = 5f;
+
+    [Header("RATES")]
+    public float oxyDecRate = 5f;
+    public float thirstINDecRate = 1f;
+    public float thirstOUTDecRate = 1f;
+    public float hungerDecRate = 1.4f;
+    public float healthDecRate = 1f;
+
+    [Header("START VALS")]
     public float OxyStartVal = 100f;
     public float ThirstStartVal = 100f;
     public float HungerStartVal = 100f;
     public float HealthStartVal = 100f;
 
+    [Header("Bars")]
     public ProgressBar thirstBar;
     public ProgressBar oxygenBar;
     public ProgressBar hungerBar;
@@ -71,17 +80,29 @@ public class WeatherAffecting : MonoBehaviour {
             pVol = FindObjectOfType<postProcessCameraController>();
         }
 
+        //OUTSIDE BASE
         if (isInCold) {
-            oxygenBar.BarValue -= decRate * Time.deltaTime;
-            Debug.Log("Oxygen: " + oxygenBar.BarValue);
+            //oxygen, hunger, thirst, thirstoutside
+            oxygenBar.BarValue -= oxyDecRate * Time.deltaTime;
+            hungerBar.BarValue -= hungerDecRate * Time.deltaTime;
+            //thirstBar.BarValue -= thirstOUTDecRate * Time.deltaTime;
+            //Debug.Log("Oxygen: " + oxygenBar.BarValue);
         }
         else if (isInHot) {
-            thirstBar.BarValue -= decRate * Time.deltaTime;
-            Debug.Log("Thirst: " + thirstBar.BarValue);
+            //thirstbar 
+            thirstBar.BarValue -= thirstOUTDecRate * Time.deltaTime;
+            oxygenBar.BarValue -= oxyDecRate * Time.deltaTime;
+            hungerBar.BarValue -= hungerDecRate * Time.deltaTime;
+            //Debug.Log("Thirst: " + thirstBar.BarValue);
         }
+        //INSIDE BASE
+        else if (!isInHot && !isInCold) {
+            hungerBar.BarValue -= hungerDecRate * Time.deltaTime;
+            thirstBar.BarValue -= thirstINDecRate * Time.deltaTime;
+		}
 
-        if (thirstBar.BarValue <= 0f && oxygenBar.BarValue <= 0f) {
-            healthBar.BarValue -= decRate * Time.deltaTime;
+        if (thirstBar.BarValue <= 0f || oxygenBar.BarValue <= 0f || hungerBar.BarValue <= 0f) {
+            healthBar.BarValue -= healthDecRate * Time.deltaTime;
             Debug.Log("Health: " + healthBar.BarValue);
 		}
     }

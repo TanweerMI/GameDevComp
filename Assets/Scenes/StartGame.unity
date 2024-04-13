@@ -6499,6 +6499,7 @@ MonoBehaviour:
   postController: {fileID: 0}
   hungerBar: {fileID: 1921785072}
   thirstBar: {fileID: 1372885766}
+  oxyBar: {fileID: 712183463}
   fadeDuration: 2
   barDec: 5
   currentDuration: 2
@@ -6745,7 +6746,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pVol: {fileID: 1299280877}
-  decRate: 1
+  oxyDecRate: 5
+  thirstINDecRate: 1
+  thirstOUTDecRate: 1.1
+  hungerDecRate: 1.4
+  healthDecRate: 1
   OxyStartVal: 100
   ThirstStartVal: 100
   HungerStartVal: 100
@@ -7213,9 +7218,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textComponent: {fileID: 446047241}
   lines:
-  - chippi chippi chappa chappa
-  - doo doo doo doo
-  textSpeed: 1
+  - the fire
+  - it destroyed the garden...
+  textSpeed: 1.5
+  enabled: 0
 --- !u!1 &1491362219
 GameObject:
   m_ObjectHideFlags: 0
@@ -7364,7 +7370,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1518970660
 Transform:
   m_ObjectHideFlags: 0
