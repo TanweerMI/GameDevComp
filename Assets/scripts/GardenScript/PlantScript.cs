@@ -39,6 +39,10 @@ public class PlantScript : MonoBehaviour
             {
                 isWilted = true;
             }
+            if (isWatered)
+            {
+                isWilted = false;
+            }
 
             if (gameObject.tag == "Bushy")
             {
@@ -94,12 +98,10 @@ public class PlantScript : MonoBehaviour
             {
                 if (gCount == 0 && isWatered)
                 {
-                    gCount++;
                     plantGrowth.FruitS();
                 }
                 if (gCount == 1 && isWatered)
                 {
-                    gCount++;
                     plantGrowth.FruitG();
                 }
                 if (isWilted && !isWatered)

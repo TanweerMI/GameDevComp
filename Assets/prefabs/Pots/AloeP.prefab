@@ -84,7 +84,7 @@ GameObject:
   - component: {fileID: -5780001405321835354}
   m_Layer: 0
   m_Name: AloeP
-  m_TagString: Bushy
+  m_TagString: Aloe
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -231,7 +231,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 030618f1c4e3e69439a91df2171d8638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Bushy: []
+  Bushy:
+  - {fileID: 9182035139883121883, guid: 3f2dabf8739aca04aafc31a20e5817be, type: 3}
+  - {fileID: 2158816095193290666, guid: 34995f60477a1c84ca2e279f09a5cdc8, type: 3}
+  - {fileID: 2158816095193290666, guid: d6935b7c5ed2a524a942d1b19d971243, type: 3}
+  Fiber:
+  - {fileID: 9182035139883121883, guid: dcd48fb417e13e145b78271ca79c3024, type: 3}
+  - {fileID: 1939503690078319558, guid: f6cefeedcf82ede4f824ee0316889e92, type: 3}
+  - {fileID: 1939503690078319558, guid: cb3fa4b1012cc2e459783a38c7b8ada5, type: 3}
+  Fruit:
+  - {fileID: 9182035139883121883, guid: 72797e7b72ad257429b4730043a15cdb, type: 3}
+  - {fileID: 4492400732596394892, guid: 6ad90984ff1a8a54585161bc5e4e4bd9, type: 3}
+  - {fileID: 4492400732596394892, guid: ff381a8eb47e2094a85474347d451e43, type: 3}
+  Aloe:
+  - {fileID: 9182035139883121883}
+  - {fileID: 1616774573242562509, guid: 6cee0763d4c393a4aaa1fe0dd8a23603, type: 3}
+  - {fileID: 1616774573242562509, guid: ce2824b336ce90d4998e6081da007853, type: 3}
+  Wheat:
+  - {fileID: 9182035139883121883, guid: 4af856533a480d049984ee8c93ec6e53, type: 3}
+  - {fileID: 7172802321132729503, guid: 3c2cd333d17c38f4cb906d3ba630c1e0, type: 3}
+  - {fileID: 7172802321132729503, guid: e0ab71d1831a3ac42a6ad9e58ce9acda, type: 3}
 --- !u!61 &-5780001405321835354
 BoxCollider2D:
   m_ObjectHideFlags: 0

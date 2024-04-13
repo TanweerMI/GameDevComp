@@ -11,15 +11,11 @@ public class PlantMenu : MonoBehaviour
     public GameObject foodPlant2;
     public GameObject aloeVera;
     public GameObject jutePlant;
-    public GameObject plant1;
-    public GameObject plant2;
     public GameObject currentPlant;
     public GameObject instantiated;
 
     public float prevSpeed;
 
-    PlantScript plantScript1;
-    PlantScript plantScript2;
     InventoryPickup inventory;
     PlayerMovement playerMovement;
 
@@ -28,8 +24,6 @@ public class PlantMenu : MonoBehaviour
         menu.SetActive(false);
         inventory = player.GetComponent<InventoryPickup>();
         playerMovement = player.GetComponent<PlayerMovement>();
-        plantScript1 = plant1.GetComponent<PlantScript>();
-        plantScript2 = plant2.GetComponent<PlantScript>();
         prevSpeed = playerMovement.moveSpeed;
     }
 
