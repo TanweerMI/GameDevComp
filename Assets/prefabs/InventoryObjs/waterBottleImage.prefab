@@ -167,6 +167,8 @@ MonoBehaviour:
   transpirator: 0
   backPack: 0
   waterDrinkThingy: 1
+  ores: 0
+  fiber: 0
   stackable: 0
   placeable: 0
   item: {fileID: 4131958551647776740, guid: ac2cb18df3567804497b6e0cd1388156, type: 3}

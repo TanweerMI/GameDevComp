@@ -6,4 +6,21 @@ public class Inventory : MonoBehaviour
 {
     public bool[] isFull;
     public GameObject[] slots;
+    public GameObject[] hiddenObjs;
+
+    private void Start()
+    {
+        for (int i = 0; i < hiddenObjs.Length; i++)
+        {
+            hiddenObjs[i].SetActive(false);
+        }
+    }
+
+    public void SlotUpgrade()
+    {
+        for(int i = 0;i < hiddenObjs.Length;i++)
+        {
+            hiddenObjs[i].SetActive(true);
+        }
+    }
 }

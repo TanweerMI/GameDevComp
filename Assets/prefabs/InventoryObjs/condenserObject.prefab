@@ -77,12 +77,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -4975060756402837785, guid: 3e86d574358fd1946874000cc985078e, type: 3}
+  m_Sprite: {fileID: 3405678033340726238, guid: 051d9d69cab5e0245bb01f1ab89cdcd9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 3.64, y: 5.3}
+  m_Size: {x: 4.15, y: 6.01}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -126,8 +126,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.64, y: 5.3}
-    newSize: {x: 3.64, y: 5.3}
+    oldSize: {x: 4.15, y: 6.01}
+    newSize: {x: 4.15, y: 6.01}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -152,6 +152,8 @@ MonoBehaviour:
   transpirator: 1
   backPack: 0
   waterDrinkThingy: 0
+  ores: 0
+  fiber: 0
   stackable: 0
   placeable: 1
   item: {fileID: 8084666622093478512, guid: 6ea64d71d72560f44a4ea73405b8d039, type: 3}

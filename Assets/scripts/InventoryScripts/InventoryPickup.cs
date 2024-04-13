@@ -9,6 +9,8 @@ public class InventoryPickup : MonoBehaviour
     public GameObject fruitButton2;
     public GameObject condenserButton;
     public GameObject waterDrinkButton;
+    public GameObject oreButton;
+    public GameObject fiberButton;
 
     public KeyCode keycode;
     public int checking;
@@ -100,6 +102,49 @@ public class InventoryPickup : MonoBehaviour
                 }
             }
 
+            if (other.GetComponent<ItemTypes>().ores == true)
+            {
+                for (int i = 0; i < inventory.slots.Length; i++)
+                {
+                    if (checking == 0 && inventory.isFull[i] == false)
+                    {
+                        inventory.isFull[i] = true;
+                        Instantiate(oreButton, inventory.slots[i].transform, false);
+                        checking++;
+                        Destroy(other.gameObject);
+                        break;
+                    }
+                    else if (checking == 0 && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().ores == true)
+                    {
+                        Instantiate(oreButton, inventory.slots[i].transform, false);
+                        Destroy(other.gameObject);
+                        checking++;
+                        break;
+                    }
+                }
+            }
+
+            if (other.GetComponent<ItemTypes>().fiber == true)
+            {
+                for (int i = 0; i < inventory.slots.Length; i++)
+                {
+                    if (checking == 0 && inventory.isFull[i] == false)
+                    {
+                        inventory.isFull[i] = true;
+                        Instantiate(fiberButton, inventory.slots[i].transform, false);
+                        checking++;
+                        Destroy(other.gameObject);
+                        break;
+                    }
+                    else if (checking == 0 && inventory.isFull[i] == true && inventory.slots[i].transform.childCount <= 2 && inventory.slots[i].GetComponentInChildren<ItemTypes>().fiber == true)
+                    {
+                        Instantiate(fiberButton, inventory.slots[i].transform, false);
+                        Destroy(other.gameObject);
+                        checking++;
+                        break;
+                    }
+                }
+            }
 
             //water drink thingy
             if (other.GetComponent<ItemTypes>().waterDrinkThingy == true) 

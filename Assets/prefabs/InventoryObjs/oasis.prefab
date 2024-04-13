@@ -77,8 +77,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.04601282, g: 0.8867924, b: 0.8699803, a: 1}
+  m_Sprite: {fileID: 3112457601230600914, guid: ea2c74209e1ea80408cfe7c4117f27b6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -142,6 +142,8 @@ MonoBehaviour:
   transpirator: 0
   backPack: 0
   waterDrinkThingy: 1
+  ores: 0
+  fiber: 0
   stackable: 0
   placeable: 0
   item: {fileID: 0}

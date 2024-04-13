@@ -69,7 +69,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4975060756402837785, guid: 3e86d574358fd1946874000cc985078e, type: 3}
+  m_Sprite: {fileID: 3405678033340726238, guid: 051d9d69cab5e0245bb01f1ab89cdcd9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -167,6 +167,8 @@ MonoBehaviour:
   transpirator: 1
   backPack: 0
   waterDrinkThingy: 0
+  ores: 0
+  fiber: 0
   stackable: 0
   placeable: 1
   item: {fileID: 1374658027256970420, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}

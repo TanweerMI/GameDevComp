@@ -5,6 +5,9 @@ using UnityEngine;
 public class OpenMenu : MonoBehaviour
 {
     public PlayerMovement playerMovement;
+    public Inventory inventory;
+    public CraftingMatCheck craftingMat;
+
     public float prevSpeed;
     public GameObject crafterMenu;
     public Transform crafterPos;
@@ -14,6 +17,8 @@ public class OpenMenu : MonoBehaviour
     void Start()
     {
         playerMovement = FindAnyObjectByType<PlayerMovement>();
+        inventory = FindAnyObjectByType<Inventory>();
+        craftingMat = FindAnyObjectByType<CraftingMatCheck>();
         prevSpeed = playerMovement.moveSpeed;
         crafterMenu.SetActive(false);
     }
@@ -28,32 +33,47 @@ public class OpenMenu : MonoBehaviour
 
     public void Choice1()
     {
-        //show location of supplies
-        crafterMenu.SetActive(false);
-        playerMovement.moveSpeed = prevSpeed;
+        if (craftingMat.fiberCount >= 2 && craftingMat.oreCount >= 2) 
+        {
+            //show location of supplies
+            craftingMat.DeleteOres(2,2);
+            crafterMenu.SetActive(false);
+            playerMovement.moveSpeed = prevSpeed;
+        }
     }
 
     public void Choice2()
     {
-
-        //upgrade backpack size
-        crafterMenu.SetActive(false);
-        playerMovement.moveSpeed = prevSpeed;
+        if (craftingMat.fiberCount >= 4 && craftingMat.oreCount >= 1)
+        {
+            //upgrade backpack size
+            inventory.SlotUpgrade();
+            craftingMat.DeleteOres(1,4);
+            crafterMenu.SetActive(false);
+            playerMovement.moveSpeed = prevSpeed;
+        }
     }
     public void Choice3()
     {
-
-        Vector2 objectPos = new Vector2(crafterPos.position.x - 1.17f, crafterPos.position.y);
-        Instantiate(condenser, objectPos, Quaternion.identity);
-        crafterMenu.SetActive(false);
-        playerMovement.moveSpeed = prevSpeed;
+        if(craftingMat.fiberCount >= 2 && craftingMat.oreCount >= 6)
+        {
+            Vector2 objectPos = new Vector2(crafterPos.position.x - 1.17f, crafterPos.position.y);
+            Instantiate(condenser, objectPos, Quaternion.identity);
+            craftingMat.DeleteOres(6,2);
+            crafterMenu.SetActive(false);
+            playerMovement.moveSpeed = prevSpeed;
+        }
     }
 
     public void Choice4()
     {
-        //upgrade oxygen size
-        crafterMenu.SetActive(false);
-        playerMovement.moveSpeed = prevSpeed;
+        if (craftingMat.oreCount >= 10)
+        {
+            //upgrade oxygen size
+            craftingMat.DeleteOres(10,0);
+            crafterMenu.SetActive(false);
+            playerMovement.moveSpeed = prevSpeed;
+        }
     }
 
     public void XButton()
