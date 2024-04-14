@@ -21,6 +21,7 @@ public class BedSleepScript : MonoBehaviour
 
     public float currentDuration;
     public bool isSleeping;
+    public bool hasSlept;
 
     // Start is called before the first frame update
     void Start() {
@@ -47,6 +48,7 @@ public class BedSleepScript : MonoBehaviour
     }
 
     public void Update() {
+        hasSlept = false;
         if (isSleeping) {
 
             currentDuration -= Time.deltaTime;
@@ -76,6 +78,7 @@ public class BedSleepScript : MonoBehaviour
                 BlueOreobjectSpawner.canSpawn = true;
                 fadee.fadeOutt();
                 currentDuration = fadeDuration;
+                hasSlept = true;
                 isSleeping = false;
                 
                 //post processing

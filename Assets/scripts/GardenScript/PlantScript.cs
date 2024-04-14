@@ -28,6 +28,7 @@ public class PlantScript : MonoBehaviour
     {
         targetPlant = gameObject;
         plantGrowth = GetComponent<PlantGrowthLogic>();
+        hasSlept = bedSleep.hasSlept;
         if (isInRange)
         {
             if (Input.GetKeyDown(interactKey))
@@ -35,125 +36,139 @@ public class PlantScript : MonoBehaviour
                 interactAction.Invoke();
             }
         }
-        if (bedSleep.isSleeping)
+
+        if (gameObject.tag == "Bushy")
         {
-            if (gameObject.tag == "Bushy")
+            if (gCount == 0 && isWatered && hasSlept)
             {
-                if (gCount == 0 && isWatered)
-                {
-                    plantGrowth.BushyS();
-                    isWatered = false;
-                }
-                else if (gCount == 1 && isWatered)
-                {
-                    plantGrowth.BushyG();
-                    isWatered = false;
-                }
-                else if (gCount == 2 && isWilted)
-                {
-                    plantGrowth.BushyW();
-                }
-                else if (gCount == 3 && isWatered)
-                {
-                    plantGrowth.BushyG();
-                    isWatered = false;
-                }
+                plantGrowth.BushyS();
+                isWatered = false;
+                hasSlept = false;
             }
+            else if (gCount == 1 && isWatered && hasSlept)
+            {
+                plantGrowth.BushyG();
+                isWatered = false;
+                hasSlept = false;
+            }
+            else if (gCount == 2 && hasSlept && !isWatered)
+            {
+                plantGrowth.BushyW();
+                hasSlept = false;
+            }
+            else if (gCount == 3 && hasSlept && isWatered)
+            {
+                plantGrowth.BushyG();
+                isWatered = false;
+                hasSlept = false;
+            }
+        }
 
-            if (gameObject.tag == "Fiber")
+        if (gameObject.tag == "Fiber")
+        {
+            if (gCount == 0 && isWatered && hasSlept)
             {
-                if (gCount == 0 && isWatered)
-                {
-                    plantGrowth.FiberS();
-                    isWatered = false;
-                }
-                else if (gCount == 1 && isWatered)
-                {
-                    plantGrowth.FiberG();
-                    isWatered = false;
-                }
-                else if (gCount == 2 && isWilted)
-                {
-                    plantGrowth.FiberW();
-                }
-                else if (gCount == 3 && isWatered)
-                {
-                    plantGrowth.FiberG();
-                    isWatered = false;
-                }
+                plantGrowth.FiberS();
+                isWatered = false;
+                hasSlept = false;
             }
+            else if (gCount == 1 && isWatered && hasSlept)
+            {
+                plantGrowth.FiberG();
+                isWatered = false;
+                hasSlept = false;
+            }
+            else if (gCount == 2 && hasSlept && !isWatered)
+            {
+                plantGrowth.FiberW();
+                hasSlept = false;
+            }
+            else if (gCount == 3 && hasSlept && isWatered)
+            {
+                plantGrowth.FiberG();
+                isWatered = false;
+                hasSlept = false;
+            }
+        }
 
-            if (gameObject.tag == "Fruit")
+        if (gameObject.tag == "Fruit")
+        {
+            if (gCount == 0 && isWatered && hasSlept)
             {
-                if (gCount == 0 && isWatered)
-                {
-                    plantGrowth.FruitS();
-                    isWatered = false;
-                }
-                else if (gCount == 1 && isWatered)
-                {
-                    plantGrowth.FruitG();
-                    isWatered = false;
-                }
-                else if (gCount == 2 && isWilted)
-                {
-                    plantGrowth.FruitW();
-                }
-                else if (gCount == 3 && isWatered)
-                {
-                    plantGrowth.FruitG();
-                    isWatered = false;
-                }
+                plantGrowth.FruitS();
+                isWatered = false;
+                hasSlept = false;
             }
+            else if (gCount == 1 && isWatered && hasSlept)
+            {
+                plantGrowth.FruitG();
+                isWatered = false;
+                hasSlept = false;
+            }
+            else if (gCount == 2 && hasSlept && !isWatered)
+            {
+                plantGrowth.FruitW();
+                hasSlept = false;
+            }
+            else if (gCount == 3 && hasSlept && isWatered)
+            {
+                plantGrowth.FruitG();
+                isWatered = false;
+                hasSlept = false;
+            }
+        }
 
-            if (gameObject.tag == "Wheat")
+        if (gameObject.tag == "Wheat")
+        {
+            if (gCount == 0 && isWatered && hasSlept)
             {
-                if (gCount == 0 && isWatered)
-                {
-                    plantGrowth.WheatS();
-                    isWatered = false;
-                }
-                else if (gCount == 1 && isWatered)
-                {
-                    plantGrowth.WheatG();
-                    isWatered = false;
-                }
-                else if (gCount == 2 && isWilted)
-                {
-                    plantGrowth.WheatW();
-                }
-                else if (gCount == 3 && isWatered)
-                {
-                    plantGrowth.WheatG();
-                    isWatered = false;
-                }
+                plantGrowth.WheatS();
+                isWatered = false;
+                hasSlept = false;
             }
+            else if (gCount == 1 && isWatered && hasSlept)
+            {
+                plantGrowth.WheatG();
+                isWatered = false;
+                hasSlept = false;
+            }
+            else if (gCount == 2 && hasSlept && !isWatered)
+            {
+                plantGrowth.WheatW();
+                hasSlept = false;
+            }
+            else if (gCount == 3 && hasSlept && isWatered)
+            {
+                plantGrowth.WheatG();
+                isWatered = false;
+                hasSlept = false;
+            }
+        }
 
-            if (gameObject.tag == "Aloe")
+        if (gameObject.tag == "Aloe")
+        {
+            if (gCount == 0 && isWatered && hasSlept)
             {
-                if (gCount == 0 && isWatered)
-                {
-                    plantGrowth.AloeS();
-                    isWatered = false;
-                }
-                else if (gCount == 1 && isWatered)
-                {
-                    plantGrowth.AloeG();
-                    isWatered = false;
-                }
-                else if (gCount == 2 && isWilted)
-                {
-                    plantGrowth.AloeW();
-                }
-                else if (gCount == 3 && isWatered)
-                {
-                    plantGrowth.AloeG();
-                    isWatered = false;
-                }
-            if (!isWatered)
-            {
-                    isWilted = true;
+                plantGrowth.AloeS();
+                isWatered = false;
+                hasSlept = false;
             }
+            else if (gCount == 1 && isWatered && hasSlept)
+            {
+                plantGrowth.AloeG();
+                isWatered = false;
+                hasSlept = false;
+            }
+            else if (gCount == 2 && hasSlept && !isWatered)
+            {
+                plantGrowth.AloeW();
+                hasSlept = false;
+            }
+            else if (gCount == 3 && hasSlept && isWatered)
+            {
+                plantGrowth.AloeG();
+                isWatered = false;
+                hasSlept = false;
             }
         }
     }
