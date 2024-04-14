@@ -123,15 +123,21 @@ public class WeatherAffecting : MonoBehaviour {
 
         //NORMAL WEATHER AND PLAYER IS OUTSIDE THE BASE, IT WILL DECREASE NORMALLY
         else if (!isInHot && !isInCold && !inBase) { 
-            hungerBar.BarValue -= norThirsDecRate * Time.deltaTime;
+            hungerBar.BarValue -= norHungerDecRate * Time.deltaTime;
             thirstBar.BarValue -= norThirsDecRate * Time.deltaTime;
             oxygenBar.BarValue -= norOxyDecRate * Time.deltaTime;
 		}
 
-        if (thirstBar.BarValue <= 0f || oxygenBar.BarValue <= 0f || hungerBar.BarValue <= 0f) {
+        if (inBase && (thirstBar.BarValue <= 0f || hungerBar.BarValue <= 0f)) {
             healthBar.BarValue -= healthDecRate * Time.deltaTime;
             Debug.Log("Health: " + healthBar.BarValue);
 		}
+        else if (!inBase && (oxygenBar.BarValue <= 0f || thirstBar.BarValue <= 0f || hungerBar.BarValue <= 0f))
+        {
+            healthBar.BarValue -= healthDecRate * Time.deltaTime;
+            Debug.Log("Health: " + healthBar.BarValue);
+        }
+
         if (healthBar.BarValue <= 0f) {
             SceneManager.LoadScene(restartBuildIndexl);
 		}

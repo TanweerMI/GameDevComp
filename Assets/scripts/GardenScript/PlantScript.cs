@@ -9,12 +9,14 @@ public class PlantScript : MonoBehaviour
     public KeyCode interactKey;
     public UnityEvent interactAction;
     public GameObject currentPlant;
+    public GameObject targetPlant;
     public BedSleepScript bedSleep;
     public PlantGrowthLogic plantGrowth;
 
     public int gCount;
     public bool isWatered;
     public bool hasSlept;
+    public bool isWilted;
 
 
     private void Start()
@@ -24,6 +26,7 @@ public class PlantScript : MonoBehaviour
 
     void Update()
     {
+        targetPlant = gameObject;
         plantGrowth = GetComponent<PlantGrowthLogic>();
         if (isInRange)
         {
@@ -46,7 +49,7 @@ public class PlantScript : MonoBehaviour
                     plantGrowth.BushyG();
                     isWatered = false;
                 }
-                else if (gCount == 2 && !isWatered)
+                else if (gCount == 2 && isWilted)
                 {
                     plantGrowth.BushyW();
                 }
@@ -69,7 +72,7 @@ public class PlantScript : MonoBehaviour
                     plantGrowth.FiberG();
                     isWatered = false;
                 }
-                else if (gCount == 2 && !isWatered)
+                else if (gCount == 2 && isWilted)
                 {
                     plantGrowth.FiberW();
                 }
@@ -92,7 +95,7 @@ public class PlantScript : MonoBehaviour
                     plantGrowth.FruitG();
                     isWatered = false;
                 }
-                else if (gCount == 2 && !isWatered)
+                else if (gCount == 2 && isWilted)
                 {
                     plantGrowth.FruitW();
                 }
@@ -115,7 +118,7 @@ public class PlantScript : MonoBehaviour
                     plantGrowth.WheatG();
                     isWatered = false;
                 }
-                else if (gCount == 2 && !isWatered)
+                else if (gCount == 2 && isWilted)
                 {
                     plantGrowth.WheatW();
                 }
@@ -138,7 +141,7 @@ public class PlantScript : MonoBehaviour
                     plantGrowth.AloeG();
                     isWatered = false;
                 }
-                else if (gCount == 2 && !isWatered)
+                else if (gCount == 2 && isWilted)
                 {
                     plantGrowth.AloeW();
                 }
@@ -147,6 +150,10 @@ public class PlantScript : MonoBehaviour
                     plantGrowth.AloeG();
                     isWatered = false;
                 }
+            if (!isWatered)
+            {
+                    isWilted = true;
+            }
             }
         }
     }
