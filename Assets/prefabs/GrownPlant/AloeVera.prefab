@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7298361922494788615}
   - component: {fileID: -1183305134407277862}
   - component: {fileID: 1085028790084856459}
+  - component: {fileID: -2017869296968283575}
   m_Layer: 0
   m_Name: AloeVera
   m_TagString: Aloe
@@ -32,7 +33,8 @@ Transform:
   m_LocalPosition: {x: -7.27, y: 2.2790136, z: 0}
   m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 4496358087894231176}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &284207821565445614
@@ -153,11 +155,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   currentPlant: {fileID: 0}
+  targetPlant: {fileID: 0}
   bedSleep: {fileID: 0}
   plantGrowth: {fileID: 0}
   gCount: 2
   isWatered: 0
   hasSlept: 0
+  isWilted: 0
 --- !u!114 &1085028790084856459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,3 +200,109 @@ MonoBehaviour:
   - {fileID: 7172802321132729503, guid: e0ab71d1831a3ac42a6ad9e58ce9acda, type: 3}
   - {fileID: 9182035139883121883, guid: fa64d09da6802b54cb0f41ec760665fc, type: 3}
   plantScript: {fileID: 0}
+--- !u!114 &-2017869296968283575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616774573242562509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad20da3e576069247b4407b1e1375968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weather: {fileID: 0}
+  fiberObj: {fileID: 4131958551647776740, guid: 65893e004615513409faaf885b7ddc76, type: 3}
+  orangeObj: {fileID: 4131958551647776740, guid: a0a71d1586ba0464f81d06fa51019ae8, type: 3}
+  wheatObj: {fileID: 4131958551647776740, guid: 9632b7bb0ce28614f80ee41742c42959, type: 3}
+--- !u!1001 &7522654740315336325
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6896101585765013396}
+    m_Modifications:
+    - target: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: interactAction.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: interactAction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: interactAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: -2017869296968283575}
+    - target: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: interactAction.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: interactAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Aloe
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: interactAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GrownPlantsScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625641613719142383, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: interactAction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4862004638122017730, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_Name
+      value: InteractionManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.1855754
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.9836279
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.058110807
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+--- !u!4 &4496358087894231176 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+  m_PrefabInstance: {fileID: 7522654740315336325}
+  m_PrefabAsset: {fileID: 0}
