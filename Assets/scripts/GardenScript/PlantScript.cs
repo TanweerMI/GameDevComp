@@ -14,18 +14,17 @@ public class PlantScript : MonoBehaviour
 
     public int gCount;
     public bool isWatered;
-    public bool isWilted;
     public bool hasSlept;
 
 
     private void Start()
     {
         bedSleep = FindAnyObjectByType<BedSleepScript>();
-        plantGrowth = FindAnyObjectByType<PlantGrowthLogic>();
     }
 
     void Update()
     {
+        plantGrowth = GetComponent<PlantGrowthLogic>();
         if (isInRange)
         {
             if (Input.GetKeyDown(interactKey))
@@ -35,36 +34,26 @@ public class PlantScript : MonoBehaviour
         }
         if (bedSleep.isSleeping)
         {
-            if (!isWatered)
-            {
-                isWilted = true;
-            }
-            if (isWatered)
-            {
-                isWilted = false;
-            }
-
             if (gameObject.tag == "Bushy")
             {
                 if (gCount == 0 && isWatered)
                 {
                     plantGrowth.BushyS();
+                    isWatered = false;
                 }
-                if (gCount == 1 && isWatered)
+                else if (gCount == 1 && isWatered)
                 {
                     plantGrowth.BushyG();
+                    isWatered = false;
                 }
-                if (isWilted && !isWatered)
+                else if (gCount == 2 && !isWatered)
                 {
                     plantGrowth.BushyW();
                 }
-                if (gCount == 1 && isWilted && isWatered)
-                {
-                    plantGrowth.BushyS();
-                }
-                if (gCount == 2 && isWilted && isWatered)
+                else if (gCount == 3 && isWatered)
                 {
                     plantGrowth.BushyG();
+                    isWatered = false;
                 }
             }
 
@@ -73,24 +62,21 @@ public class PlantScript : MonoBehaviour
                 if (gCount == 0 && isWatered)
                 {
                     plantGrowth.FiberS();
+                    isWatered = false;
                 }
-                if (gCount == 1 && isWatered)
+                else if (gCount == 1 && isWatered)
                 {
                     plantGrowth.FiberG();
+                    isWatered = false;
                 }
-                if (isWilted && !isWatered)
+                else if (gCount == 2 && !isWatered)
                 {
                     plantGrowth.FiberW();
                 }
-                if (gCount == 1 && isWilted && isWatered)
-                {
-                    plantGrowth.FiberS();
-                    isWilted = false;
-                }
-                if (gCount == 2 && isWilted && isWatered)
+                else if (gCount == 3 && isWatered)
                 {
                     plantGrowth.FiberG();
-                    isWilted = false;
+                    isWatered = false;
                 }
             }
 
@@ -99,29 +85,69 @@ public class PlantScript : MonoBehaviour
                 if (gCount == 0 && isWatered)
                 {
                     plantGrowth.FruitS();
+                    isWatered = false;
                 }
-                if (gCount == 1 && isWatered)
+                else if (gCount == 1 && isWatered)
                 {
                     plantGrowth.FruitG();
+                    isWatered = false;
                 }
-                if (isWilted && !isWatered)
+                else if (gCount == 2 && !isWatered)
                 {
                     plantGrowth.FruitW();
                 }
-                if (gCount == 1 && isWilted && isWatered)
-                {
-                    plantGrowth.FruitS();
-                    isWilted = false;
-                }
-                if (gCount == 2 && isWilted && isWatered)
+                else if (gCount == 3 && isWatered)
                 {
                     plantGrowth.FruitG();
-                    isWilted = false;
+                    isWatered = false;
                 }
             }
 
-            isWatered = false;
-            //add growth here
+            if (gameObject.tag == "Wheat")
+            {
+                if (gCount == 0 && isWatered)
+                {
+                    plantGrowth.WheatS();
+                    isWatered = false;
+                }
+                else if (gCount == 1 && isWatered)
+                {
+                    plantGrowth.WheatG();
+                    isWatered = false;
+                }
+                else if (gCount == 2 && !isWatered)
+                {
+                    plantGrowth.WheatW();
+                }
+                else if (gCount == 3 && isWatered)
+                {
+                    plantGrowth.WheatG();
+                    isWatered = false;
+                }
+            }
+
+            if (gameObject.tag == "Aloe")
+            {
+                if (gCount == 0 && isWatered)
+                {
+                    plantGrowth.AloeS();
+                    isWatered = false;
+                }
+                else if (gCount == 1 && isWatered)
+                {
+                    plantGrowth.AloeG();
+                    isWatered = false;
+                }
+                else if (gCount == 2 && !isWatered)
+                {
+                    plantGrowth.AloeW();
+                }
+                else if (gCount == 3 && isWatered)
+                {
+                    plantGrowth.AloeG();
+                    isWatered = false;
+                }
+            }
         }
     }
 
@@ -131,15 +157,6 @@ public class PlantScript : MonoBehaviour
         {
             isInRange = true;
             currentPlant = gameObject;
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            isInRange = false;
-            currentPlant = null;
         }
     }
 }

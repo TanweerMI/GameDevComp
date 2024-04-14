@@ -10,94 +10,100 @@ public class PlantGrowthLogic : MonoBehaviour
     public GameObject[] Fruit;
     public GameObject[] Aloe;
     public GameObject[] Wheat;
+    public PlantScript plantScript;
+
+    private void Start()
+    {
+        plantScript = GetComponent<PlantScript>();
+    }
 
     public void BushyS()
     {
-        Instantiate(Bushy[1], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Bushy[1], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void BushyG()
     {
-        Instantiate(Bushy[2], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Bushy[2], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void BushyW()
     {
-        Instantiate(Bushy[3], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Bushy[3], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void FiberS()
     {
-        Instantiate(Fiber[1], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Fiber[1], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void FiberG()
     {
-        Instantiate(Fiber[2], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Fiber[2], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void FiberW()
     {
-        Instantiate(Fiber[3], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Fiber[3], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void FruitS()
     {
-        Instantiate(Fruit[1], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Fruit[1], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void FruitG()
     {
-        Instantiate(Fruit[2], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Fruit[2], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void FruitW()
     {
-        Instantiate(Fruit[3], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Fruit[3], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void WheatS()
     {
-        Instantiate(Wheat[1], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Wheat[1], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void WheatG()
     {
-        Instantiate(Wheat[2], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Wheat[2], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void WheatW()
     {
-        Instantiate(Wheat[3], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Wheat[3], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void AloeS()
     {
-        Instantiate(Aloe[1], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Aloe[1], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void AloeG()
     {
-        Instantiate(Aloe[2], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Aloe[2], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 
     public void AloeW()
     {
-        Instantiate(Aloe[3], gameObject.transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        Instantiate(Aloe[3], plantScript.currentPlant.transform.position, Quaternion.identity);
+        Destroy(plantScript.currentPlant);
     }
 }

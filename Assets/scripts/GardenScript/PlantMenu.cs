@@ -12,7 +12,6 @@ public class PlantMenu : MonoBehaviour
     public GameObject aloeVera;
     public GameObject jutePlant;
     public GameObject currentPlant;
-    public GameObject instantiated;
 
     public float prevSpeed;
 
@@ -46,34 +45,34 @@ public class PlantMenu : MonoBehaviour
 
     public void ChoiceSelection1()
     {
-        instantiated = Instantiate(bushyPlant, currentPlant.transform.position, currentPlant.transform.rotation);
+        Instantiate(bushyPlant, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
     }
 
     public void ChoiceSelection2()
     {
-        instantiated = Instantiate(foodPlant1, currentPlant.transform.position, currentPlant.transform.rotation);
+        Instantiate(foodPlant1, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
     }
 
     public void ChoiceSelection3()
     {
-        instantiated = Instantiate(foodPlant2, currentPlant.transform.position, currentPlant.transform.rotation);
+        Instantiate(foodPlant2, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
     }
 
     public void ChoiceSelection4()
     {
-        instantiated = Instantiate(aloeVera, currentPlant.transform.position, currentPlant.transform.rotation);
+        Instantiate(aloeVera, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
     }
     public void ChoiceSelection5()
     {
-        instantiated = Instantiate(jutePlant, currentPlant.transform.position, currentPlant.transform.rotation);
+        Instantiate(jutePlant, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
     }
