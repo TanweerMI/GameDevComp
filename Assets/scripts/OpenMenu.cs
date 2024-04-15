@@ -7,6 +7,7 @@ public class OpenMenu : MonoBehaviour
     public PlayerMovement playerMovement;
     public Inventory inventory;
     public CraftingMatCheck craftingMat;
+    public WeatherAffecting weather;
 
     public float prevSpeed;
     public GameObject crafterMenu;
@@ -19,6 +20,7 @@ public class OpenMenu : MonoBehaviour
         playerMovement = FindAnyObjectByType<PlayerMovement>();
         inventory = FindAnyObjectByType<Inventory>();
         craftingMat = FindAnyObjectByType<CraftingMatCheck>();
+        weather = FindAnyObjectByType<WeatherAffecting>();
         prevSpeed = playerMovement.moveSpeed;
         crafterMenu.SetActive(false);
     }
@@ -70,6 +72,8 @@ public class OpenMenu : MonoBehaviour
         if (craftingMat.oreCount >= 10)
         {
             //upgrade oxygen size
+            weather.norOxyDecRate = 2;
+            weather.coldOxyDecRate = 3.2f;
             craftingMat.DeleteOres(10,0);
             crafterMenu.SetActive(false);
             playerMovement.moveSpeed = prevSpeed;

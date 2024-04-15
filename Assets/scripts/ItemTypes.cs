@@ -17,4 +17,18 @@ public class ItemTypes : MonoBehaviour
     public bool placeable;
 
     public GameObject item;
+    public WeatherAffecting weather;
+
+    private void Update()
+    {
+        weather = FindAnyObjectByType<WeatherAffecting>();
+    }
+
+    public void Condenser()
+    {
+        if (gameObject.tag == "Placed")
+        {
+            weather.thirstBar.BarValue += 15;
+        }
+    }
 }
