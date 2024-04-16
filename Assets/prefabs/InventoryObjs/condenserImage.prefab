@@ -31,13 +31,13 @@ RectTransform:
   m_GameObject: {fileID: 8084666622093478512}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -171,7 +171,10 @@ MonoBehaviour:
   fiber: 0
   stackable: 0
   placeable: 1
+  refresh: 0
   item: {fileID: 1374658027256970420, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+  weather: {fileID: 0}
+  bedSleep: {fileID: 0}
 --- !u!114 &6345752162033463838
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -181,4 +181,13 @@ public class PlantScript : MonoBehaviour
             currentPlant = gameObject;
         }
     }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            isInRange = false;
+            currentPlant = null;
+        }
+    }
 }

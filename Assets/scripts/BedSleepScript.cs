@@ -21,13 +21,10 @@ public class BedSleepScript : MonoBehaviour
 
     public float currentDuration;
     public bool isSleeping;
-    public bool refresh;
     public bool hasSlept;
 
     // Start is called before the first frame update
     void Start() {
-        refresh = true;
-
         currentDuration = fadeDuration;
 
         if (interactionBool == null) {
@@ -82,7 +79,6 @@ public class BedSleepScript : MonoBehaviour
                 fadee.fadeOutt();
                 currentDuration = fadeDuration;
                 hasSlept = true;
-                refresh = true;
                 isSleeping = false;
                 
                 //post processing

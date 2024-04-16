@@ -15,20 +15,47 @@ public class ItemTypes : MonoBehaviour
 
     public bool stackable;
     public bool placeable;
+    public bool refresh;
 
     public GameObject item;
     public WeatherAffecting weather;
+    public BedSleepScript bedSleep;
+
+    public void Start()
+    {
+        bedSleep = FindAnyObjectByType<BedSleepScript>();
+        refresh = true;
+    }
 
     private void Update()
     {
         weather = FindAnyObjectByType<WeatherAffecting>();
+        if (bedSleep.hasSlept == true)
+        {
+            refresh = true;
+        }
     }
 
     public void Condenser()
     {
-        if (gameObject.tag == "Placed")
+        if (gameObject.tag == "Placed" && refresh)
         {
             weather.thirstBar.BarValue += 15;
+            refresh = false;
         }
+    }
+
+    public void Wheat()
+    {
+        weather.hungerBar.BarValue += 25;
+        Destroy(gameObject);
+    }
+
+    public void Fruit()
+    {
+        weather.hungerBar.BarValue += 15;
+        weather.thirstBar.BarValue += 10;
+        Destroy(gameObject);
+
     }
 }
