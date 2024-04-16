@@ -354,7 +354,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &119329638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69128,7 +69128,6 @@ GameObject:
   - component: {fileID: 1479732788}
   - component: {fileID: 1479732790}
   - component: {fileID: 1479732789}
-  - component: {fileID: 1479732791}
   m_Layer: 0
   m_Name: Dialogue Box
   m_TagString: Untagged
@@ -69194,24 +69193,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1479732787}
   m_CullTransparentMesh: 1
---- !u!114 &1479732791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1479732787}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cba0b6e48dd2a6349a91da67619ce007, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textComponent: {fileID: 446047241}
-  lines:
-  - the fire
-  - it destroyed the garden...
-  textSpeed: 1.5
-  enabled: 0
 --- !u!1 &1491362219
 GameObject:
   m_ObjectHideFlags: 0
@@ -69428,7 +69409,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1518970660
 Transform:
   m_ObjectHideFlags: 0
@@ -70114,6 +70095,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1629401329}
+  - component: {fileID: 1629401332}
   m_Layer: 0
   m_Name: dialogue GO
   m_TagString: Untagged
@@ -70137,6 +70119,30 @@ Transform:
   - {fileID: 390937199}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1629401332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629401328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba0b6e48dd2a6349a91da67619ce007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sentences:
+  - the fire
+  - it destroyed the garden
+  textComponent: {fileID: 446047241}
+  lines:
+  - The fire
+  - It destroyed the garden
+  - Now that i have patched up most of the damage, i should get to planting the seeds
+    again
+  textSpeed: 0
+  enabled: 0
+  i: 0
 --- !u!1 &1651562810
 GameObject:
   m_ObjectHideFlags: 0
@@ -71670,7 +71676,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1937090881
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -3,14 +3,25 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-
+[System.Serializable]
 public class Dialogue : MonoBehaviour {
 
+    //public string name;
+
+    //dont need this, its just there otherwise unity wont let me do things
+    public string[] sentences; 
+
+
+
+    
     public TextMeshProUGUI textComponent;
+    [TextArea(3, 10)]
     public string[] lines;
-    public float textSpeed;
+    //public float textSpeed;
 
     public bool enabled;
+
+    public int i = 0;
 
     int index;
 
@@ -46,7 +57,8 @@ public class Dialogue : MonoBehaviour {
         //type char 1 by 1
         foreach (char c in lines[index].ToCharArray()) {
             textComponent.text += c;
-            yield return new WaitForSeconds(textSpeed);
+            yield return null;
+            //yield return new WaitForSeconds(textSpeed);
 		}
 	}
 
@@ -62,4 +74,5 @@ public class Dialogue : MonoBehaviour {
             enabled = false;
 		}
 	}
+    
 }

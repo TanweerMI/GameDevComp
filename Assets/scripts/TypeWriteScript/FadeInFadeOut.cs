@@ -13,7 +13,7 @@ public class FadeInFadeOut : MonoBehaviour {
     // Update is called once per frame
     void Update() {
         if (fadeIn == true) {
-            if (canvasgroup.alpha < 1) {
+            if (canvasgroup.alpha <= 1) {
 
                 canvasgroup.alpha += timeToFade * Time.deltaTime;
 
