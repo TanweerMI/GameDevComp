@@ -33,8 +33,8 @@ public class LootManager : MonoBehaviour {
 
     public void DropFour() {
         Instantiate(loot[3], player.rb.transform.position, Quaternion.identity);
-        Instantiate(loot[2], player.rb.transform.position, Quaternion.identity);
-        Instantiate(loot[2], player.rb.transform.position, Quaternion.identity);
+        Instantiate(loot[3], player.rb.transform.position, Quaternion.identity);
+        Instantiate(loot[3], player.rb.transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 }
