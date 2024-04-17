@@ -397,6 +397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 122441701}
   - component: {fileID: 122441702}
+  - component: {fileID: 122441703}
   m_Layer: 0
   m_Name: base enter dialogue
   m_TagString: Untagged
@@ -435,7 +436,20 @@ MonoBehaviour:
   lines:
   - should water the plants before going to bed.
   enabled: 0
+  over: 0
   dialogueCanvas: {fileID: 390937202}
+--- !u!114 &122441703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122441700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95b5e6c525b12f4499387267282b0f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &128248078
 GameObject:
   m_ObjectHideFlags: 0
@@ -66656,10 +66670,11 @@ MonoBehaviour:
   lines:
   - The fire
   - It destroyed the garden
-  - ...
+  - '*sighs*'
   - Now that i have patched up most of the damage, i should get to planting the seeds
     again
   enabled: 0
+  over: 0
   dialogueCanvas: {fileID: 390937202}
 --- !u!1001 &1044468014
 PrefabInstance:
@@ -68808,8 +68823,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   exited: 0
   enabled: 1
-  baseDialogue: {fileID: 0}
-  dialoguess: {fileID: 0}
+  baseDialogue: {fileID: 122441700}
+  dialoguess: {fileID: 122441702}
 --- !u!4 &1329095559 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
@@ -70329,14 +70344,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1629401329}
-  - component: {fileID: 1629401332}
   m_Layer: 0
   m_Name: DIALOGUE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1629401329
 Transform:
   m_ObjectHideFlags: 0
@@ -70355,26 +70369,6 @@ Transform:
   - {fileID: 390937199}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1629401332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1629401328}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cba0b6e48dd2a6349a91da67619ce007, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textComponent: {fileID: 446047241}
-  lines:
-  - The fire
-  - It destroyed the garden
-  - Now that i have patched up most of the damage, i should get to planting the seeds
-    again
-  enabled: 0
-  dialogueCanvas: {fileID: 0}
 --- !u!1 &1651562810
 GameObject:
   m_ObjectHideFlags: 0
