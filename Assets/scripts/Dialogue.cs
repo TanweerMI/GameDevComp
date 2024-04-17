@@ -9,7 +9,7 @@ public class Dialogue : MonoBehaviour {
     //public string name;
 
     //dont need this, its just there otherwise unity wont let me do things
-    public string[] sentences; 
+    //public string[] sentences; 
 
 
 
@@ -20,22 +20,28 @@ public class Dialogue : MonoBehaviour {
     //public float textSpeed;
 
     public bool enabled;
-
-    public int i = 0;
+    public Canvas dialogueCanvas;
 
     int index;
 
     // Start is called before the first frame update
     void Start() {
         textComponent.text = string.Empty;
-        startDialouge();
         enabled = true;
+        
+        // if (enabled) {
+        startDialouge();
+        //
+        
     }
 
     // Update is called once per frame
     void Update() {
+        
+
         //THIS IS FOR MOUSE, LEFT CLICK MEANS CONTINUE
         if (Input.GetMouseButtonDown(0)) {
+
             if (textComponent.text == lines[index]) {
                 nextLine();
 			} 
@@ -47,7 +53,17 @@ public class Dialogue : MonoBehaviour {
 		}
     }
 
-    void startDialouge() {
+    public void enable() {
+        enabled = true;
+        dialogueCanvas.gameObject.SetActive(true);
+	}
+
+    public void disable() {
+        enabled = false;
+        dialogueCanvas.gameObject.SetActive(false);
+    }
+
+    public void startDialouge() {
         index = 0;
 
         StartCoroutine(typeLine());
@@ -69,10 +85,13 @@ public class Dialogue : MonoBehaviour {
             StartCoroutine(typeLine());
 		}
 
+        
         else {
             gameObject.SetActive(false);
             enabled = false;
+            dialogueCanvas.gameObject.SetActive(false);
 		}
+        
 	}
     
 }
