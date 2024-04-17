@@ -17,22 +17,25 @@ public class Dialogue : MonoBehaviour {
     public TextMeshProUGUI textComponent;
     [TextArea(3, 10)]
     public string[] lines;
-    //public float textSpeed;
+    //public float textSpeed = 1.5f;
 
     public bool enabled;
+    public bool over;
     public Canvas dialogueCanvas;
 
     int index;
 
     // Start is called before the first frame update
     void Start() {
-        textComponent.text = string.Empty;
-        enabled = true;
         
+        enabled = true;
+        textComponent.text = string.Empty;
+
         // if (enabled) {
         startDialouge();
+        Debug.Log(lines);
         //
-        
+
     }
 
     // Update is called once per frame
@@ -55,24 +58,32 @@ public class Dialogue : MonoBehaviour {
 
     public void enable() {
         enabled = true;
+        gameObject.SetActive(true);
         dialogueCanvas.gameObject.SetActive(true);
 	}
 
     public void disable() {
         enabled = false;
+        gameObject.SetActive(false);
         dialogueCanvas.gameObject.SetActive(false);
+        //this.enabled = false;
+
     }
 
     public void startDialouge() {
         index = 0;
 
+        textComponent.text = string.Empty;
+        Debug.Log(textComponent.text);
         StartCoroutine(typeLine());
 	}
 
     IEnumerator typeLine() {
         //type char 1 by 1
         foreach (char c in lines[index].ToCharArray()) {
+            
             textComponent.text += c;
+            //Debug.Log(c);
             yield return null;
             //yield return new WaitForSeconds(textSpeed);
 		}
@@ -84,12 +95,18 @@ public class Dialogue : MonoBehaviour {
             textComponent.text = string.Empty;
             StartCoroutine(typeLine());
 		}
-
         
         else {
-            gameObject.SetActive(false);
+            textComponent.text = string.Empty;
+            disable();
+            over = true;
+            //diables itself after everything is done
+            
+            
+            /*gameObject.SetActive(false);
             enabled = false;
             dialogueCanvas.gameObject.SetActive(false);
+            */
 		}
         
 	}
