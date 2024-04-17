@@ -68764,6 +68764,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7939b6be87c67c044ae01074fbb541dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  exited: 0
+  enabled: 1
+  baseDialogue: {fileID: 0}
+  dialoguess: {fileID: 0}
 --- !u!4 &1329095559 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
@@ -70211,13 +70215,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1629401329}
+  - component: {fileID: 1629401332}
   m_Layer: 0
   m_Name: DIALOGUE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1629401329
 Transform:
   m_ObjectHideFlags: 0
@@ -70248,9 +70253,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cba0b6e48dd2a6349a91da67619ce007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sentences:
-  - the fire
-  - it destroyed the garden
   textComponent: {fileID: 446047241}
   lines:
   - The fire
@@ -70258,7 +70260,7 @@ MonoBehaviour:
   - Now that i have patched up most of the damage, i should get to planting the seeds
     again
   enabled: 0
-  i: 0
+  dialogueCanvas: {fileID: 0}
 --- !u!1 &1651562810
 GameObject:
   m_ObjectHideFlags: 0
