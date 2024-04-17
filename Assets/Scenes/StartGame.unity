@@ -67217,6 +67217,7 @@ MonoBehaviour:
   craftingMat: {fileID: 0}
   weather: {fileID: 0}
   prevSpeed: 0
+  minimap: {fileID: 1247130576}
   crafterMenu: {fileID: 148738776}
   crafterPos: {fileID: 1132911859}
   condenser: {fileID: 1374658027256970420, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
@@ -68692,7 +68693,7 @@ MonoBehaviour:
   hotThirstDecRate: 0.7
   healthDecRate: 5
   norOxyDecRate: 3
-  norHungerDecRate: 1
+  norHungerDecRate: 0.87
   norThirsDecRate: 0.3
   OxyStartVal: 100
   ThirstStartVal: 100
@@ -69524,7 +69525,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1518970660
 Transform:
   m_ObjectHideFlags: 0
@@ -70235,6 +70236,29 @@ Transform:
   - {fileID: 390937199}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1629401332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629401328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba0b6e48dd2a6349a91da67619ce007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sentences:
+  - the fire
+  - it destroyed the garden
+  textComponent: {fileID: 446047241}
+  lines:
+  - The fire
+  - It destroyed the garden
+  - Now that i have patched up most of the damage, i should get to planting the seeds
+    again
+  enabled: 0
+  i: 0
 --- !u!1 &1651562810
 GameObject:
   m_ObjectHideFlags: 0
@@ -71392,9 +71416,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Drop Locations
-
-'
+  m_text: Terrain Scanner
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -71459,7 +71481,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 59.765797, w: 30.207712}
+  m_margin: {x: 0, y: 0, z: 84.77969, w: 30.207712}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -73505,7 +73527,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 42, y: -25.7}
+  m_AnchoredPosition: {x: 73, y: -25.7}
   m_SizeDelta: {x: 40, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2078877758
@@ -73528,7 +73550,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 2 Ores, 2 Fibres
+  m_text: 2 Ores
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -73593,7 +73615,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 59.765797, w: 30.207712}
+  m_margin: {x: 0, y: 0, z: 148.5652, w: 30.207712}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
