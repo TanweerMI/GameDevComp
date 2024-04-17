@@ -29,7 +29,8 @@ public class Dialogue : MonoBehaviour {
     void Start() {
         
         enabled = true;
-        
+        textComponent.text = string.Empty;
+
         // if (enabled) {
         startDialouge();
         Debug.Log(lines);
