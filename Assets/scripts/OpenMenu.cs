@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class OpenMenu : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class OpenMenu : MonoBehaviour
     public WeatherAffecting weather;
 
     public float prevSpeed;
+    public RawImage minimap;
     public GameObject crafterMenu;
     public Transform crafterPos;
     public GameObject condenser;
@@ -23,6 +25,7 @@ public class OpenMenu : MonoBehaviour
         weather = FindAnyObjectByType<WeatherAffecting>();
         prevSpeed = playerMovement.moveSpeed;
         crafterMenu.SetActive(false);
+        minimap.gameObject.SetActive(false);
     }
 
 
@@ -35,10 +38,11 @@ public class OpenMenu : MonoBehaviour
 
     public void Choice1()
     {
-        if (craftingMat.fiberCount >= 2 && craftingMat.oreCount >= 2) 
+        if (craftingMat.oreCount >= 2) 
         {
             //show location of supplies
-            craftingMat.DeleteOres(2,2);
+            minimap.gameObject.SetActive(true);
+            craftingMat.DeleteOres(2,0);
             crafterMenu.SetActive(false);
             playerMovement.moveSpeed = prevSpeed;
         }
