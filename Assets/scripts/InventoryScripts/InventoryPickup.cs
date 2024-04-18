@@ -35,17 +35,24 @@ public class InventoryPickup : MonoBehaviour
         checking = 0;
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
         {
             currentPlant = other.gameObject;
         }
-        else
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
         {
             currentPlant = null;
         }
+    }
 
+    void OnTriggerStay2D(Collider2D other)
+    {
         if (pressedKey)
         {
             //NON STACKABLE OBJECTS

@@ -61339,7 +61339,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 6.800049, y: 40}
+  m_AnchoredPosition: {x: 6.7998047, y: 40}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &334144609
@@ -65952,7 +65952,6 @@ MonoBehaviour:
   - {fileID: 3585598089026491842, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
   - {fileID: 5684643553572368477, guid: c809c000601837f408bf7ca62c13f3d2, type: 3}
   - {fileID: 8158155367713405563, guid: b9955b854d5f8fd41857e64b00bad389, type: 3}
-  - {fileID: 5684643553572368477, guid: c809c000601837f408bf7ca62c13f3d2, type: 3}
   canSpawn: 0
   spawnPosJitter: {x: -245, y: 211}
   howManyToSpawn: 50
@@ -66142,7 +66141,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -78.70001, y: 41}
+  m_AnchoredPosition: {x: -78.700195, y: 41}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &977846333
@@ -68880,6 +68879,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   exited: 0
   enabled: 1
+  doneInteraction: 0
+  currentDuration: 3
   baseDialogue: {fileID: 122441700}
   dialoguess: {fileID: 122441702}
 --- !u!4 &1329095559 stripped
@@ -69594,8 +69595,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 107, y: -108}
-  m_SizeDelta: {x: 100, y: 101}
+  m_AnchoredPosition: {x: 107, y: -112}
+  m_SizeDelta: {x: 100, y: 109}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1492315277
 MonoBehaviour:
@@ -72193,7 +72194,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -62.30005, y: 95}
+  m_AnchoredPosition: {x: -62.299805, y: 95}
   m_SizeDelta: {x: 70, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1973951937
