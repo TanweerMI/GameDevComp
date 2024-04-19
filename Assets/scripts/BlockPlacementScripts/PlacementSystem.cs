@@ -19,6 +19,7 @@ public class PlacementSystem : MonoBehaviour
 	}
 
 	// Update is called once per frame
+	/*
 	void Update() {
         Vector3 mousePosition = inputManager.getSelectedMapPos();
 		mousePosition.z = mouseIndicator.transform.position.z;
@@ -26,7 +27,17 @@ public class PlacementSystem : MonoBehaviour
 
 		mouseIndicator.transform.position = mousePosition;
 		cellIndicator.transform.position = grid.CellToWorld(gridPosition);
-
-
     }
+	*/
+	void Update() {
+		Vector3 mousePosition = inputManager.getSelectedMapPos();
+		mousePosition.z = mouseIndicator.transform.position.z;
+
+		Vector3Int cellPosition = grid.WorldToCell(mousePosition);
+		Vector3 cellCenterPosition = grid.GetCellCenterWorld(cellPosition);
+		//cellCenterPosition.z = 0;
+
+		mouseIndicator.transform.position = mousePosition;
+		cellIndicator.transform.position = cellCenterPosition;
+	}
 }
