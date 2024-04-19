@@ -448,7 +448,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 122441700}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b95b5e6c525b12f4499387267282b0f8, type: 3}
+  m_Script: {fileID: 11500000, guid: c3416b4db08d761448ec8c6fd6ee7e4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &128248078
@@ -1620,7 +1620,7 @@ Grid:
   m_Enabled: 1
   m_CellSize: {x: 1, y: 1, z: 0}
   m_CellGap: {x: 0, y: 0, z: 0}
-  m_CellLayout: 1
+  m_CellLayout: 0
   m_CellSwizzle: 0
 --- !u!4 &220728194
 Transform:
@@ -68973,7 +68973,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1309417311}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7939b6be87c67c044ae01074fbb541dd, type: 3}
+  m_Script: {fileID: 11500000, guid: 96f2461cb2e1c1e439bcf6e8893b5765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   exited: 0

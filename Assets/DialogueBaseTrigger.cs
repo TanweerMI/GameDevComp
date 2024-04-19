@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class DialogueBaseTrigger : MonoBehaviour {
-	
-    
+
+
 	//put this script in base, drag and drop the base gameobject 
-    public bool exited = false;
-    public bool enabled = true;
+	public bool exited = false;
+	public bool enabled = true;
 	public bool doneInteraction = false;
 	public float currentDuration = 3f;
-    public GameObject baseDialogue; //drag and drop the base dialogue
+	public GameObject baseDialogue; //drag and drop the base dialogue
 	public Dialogue dialoguess;
 
 
@@ -42,7 +42,7 @@ public class DialogueBaseTrigger : MonoBehaviour {
 			}
 			*/
 		}
-		
+
 		//disableScript();
 		//dialoguess.disable();
 
@@ -59,5 +59,5 @@ public class DialogueBaseTrigger : MonoBehaviour {
 		//dialoguess.dialogueCanvas.gameObject.SetActive(false); //canvas
 
 	}
-	
+
 }
