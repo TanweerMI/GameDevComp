@@ -75,6 +75,7 @@ public class ProgressBar : MonoBehaviour
         else
         {
             bar.color = BarColor;
+            Debug.Log(".");
         }
     }
 }
