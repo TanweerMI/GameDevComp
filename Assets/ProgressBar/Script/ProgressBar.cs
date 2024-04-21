@@ -63,16 +63,19 @@ public class ProgressBar : MonoBehaviour
 
     void UpdateValue(float val)
     {
-        bar.fillAmount = val / 100;
-        txtTitle.text = Title + " " + val + "%";
+        int roundedValue = Mathf.RoundToInt(val);
 
-        if (Alert >= val)
+        bar.fillAmount = roundedValue / 100f;
+        txtTitle.text = Title + " " + roundedValue + "%";
+
+        if (Alert >= roundedValue)
         {
             bar.color = BarAlertColor;
         }
         else
         {
             bar.color = BarColor;
+            Debug.Log(".");
         }
     }
 }
