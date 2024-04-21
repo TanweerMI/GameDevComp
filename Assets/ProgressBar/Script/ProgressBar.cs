@@ -21,7 +21,6 @@ public class ProgressBar : MonoBehaviour
     private Text txtTitle;
     private float barValue;
     public float BarValue
-
     {
         get { return barValue; }
 
