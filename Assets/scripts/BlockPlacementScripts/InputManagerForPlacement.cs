@@ -66,7 +66,7 @@ public class InputManagerForPlacement : MonoBehaviour {
     void Update() {
         condenser = FindObjectOfType<CondenserInteraction>();
 
-        if (Input.GetMouseButtonDown(0)) { // 0 is the left mouse button
+        if (Input.GetMouseButtonDown(0) && condenser.isPlacingObject) { // 0 is the left mouse button
             Vector3 placePosition = getSelectedMapPos();
             // Instantiate the object at the calculated position
             GameObject instanciatedObject = Instantiate(objectToPlace, placePosition, Quaternion.identity);
