@@ -14,5 +14,6 @@ public class CondenserInteraction : MonoBehaviour {
     public void onPlacing() { 
 
         Destroy(gameObject);
+        isPlacingObject = false;
     }
 }
