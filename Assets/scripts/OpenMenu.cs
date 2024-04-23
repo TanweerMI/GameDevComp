@@ -11,7 +11,7 @@ public class OpenMenu : MonoBehaviour
     public WeatherAffecting weather;
 
     public float prevSpeed;
-    public RawImage minimap;
+    public GameObject minimap;
     public GameObject crafterMenu;
     public Transform crafterPos;
     public GameObject condenser;

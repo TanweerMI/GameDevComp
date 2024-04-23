@@ -40,12 +40,13 @@ public class InventoryPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
+        if (other.CompareTag("plant") || ((other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber")) && other.GetComponent<GrownPlantsScript>().refresh))
         {
+            //make seperate interactavailable for watering
             currentPlant = other.gameObject;
             interactAvailable.gameObject.SetActive(true);
         }
-        else if (other.CompareTag("Interactable") || other.CompareTag("Placed") || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
+        else if (other.CompareTag("Interactable") || (other.CompareTag("Placed") && other.GetComponent<ItemTypes>().refresh) || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
         {
             interactAvailable.gameObject.SetActive(true);
         }
