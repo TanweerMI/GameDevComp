@@ -18,6 +18,7 @@ TagManager:
   - Fruit
   - Wheat
   - Aloe
+  - Interactable
   layers:
   - Default
   - TransparentFX

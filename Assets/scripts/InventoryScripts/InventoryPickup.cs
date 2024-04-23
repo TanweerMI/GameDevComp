@@ -36,7 +36,6 @@ public class InventoryPickup : MonoBehaviour
             pressedKey = false;
         }
         checking = 0;
-        interactAvailable.gameObject.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -46,6 +45,10 @@ public class InventoryPickup : MonoBehaviour
             currentPlant = other.gameObject;
             interactAvailable.gameObject.SetActive(true);
         }
+        else if (other.CompareTag("Interactable") || other.CompareTag("Placed") || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
+        {
+            interactAvailable.gameObject.SetActive(true);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -53,6 +56,10 @@ public class InventoryPickup : MonoBehaviour
         if (other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
         {
             currentPlant = null;
+            interactAvailable.gameObject.SetActive(false);
+        }
+        else if (other.CompareTag("Interactable") || other.CompareTag("Placed") || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
+        {
             interactAvailable.gameObject.SetActive(false);
         }
     }
