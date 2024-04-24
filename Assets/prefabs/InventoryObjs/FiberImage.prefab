@@ -30,8 +30,8 @@ RectTransform:
   m_GameObject: {fileID: 8084666622093478512}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 0.4, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -68,7 +68,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -1043481905811042678, guid: a59cc265455cb5e4f85b4115f5d6794d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -158,4 +158,7 @@ MonoBehaviour:
   fiber: 1
   stackable: 1
   placeable: 0
+  refresh: 0
   item: {fileID: 4131958551647776740, guid: 65893e004615513409faaf885b7ddc76, type: 3}
+  weather: {fileID: 0}
+  bedSleep: {fileID: 0}

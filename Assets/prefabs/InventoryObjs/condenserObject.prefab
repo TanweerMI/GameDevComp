@@ -157,8 +157,10 @@ MonoBehaviour:
   fiber: 0
   stackable: 0
   placeable: 1
+  refresh: 0
   item: {fileID: 8084666622093478512, guid: 6ea64d71d72560f44a4ea73405b8d039, type: 3}
   weather: {fileID: 0}
+  bedSleep: {fileID: 0}
 --- !u!114 &1696497318232087355
 MonoBehaviour:
   m_ObjectHideFlags: 0

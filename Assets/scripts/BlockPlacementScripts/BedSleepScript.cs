@@ -93,7 +93,7 @@ public class BedSleepScript : MonoBehaviour
 
    
     public void SleepAction() {
-        if (oxyBar.BarValue <= 15f) {
+        if (oxyBar.BarValue <= 50f) {
             isSleeping = true;
         }
     }

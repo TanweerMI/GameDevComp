@@ -12,6 +12,7 @@ public class InventoryPickup : MonoBehaviour
     public GameObject oreButton;
     public GameObject fiberButton;
     public GameObject currentPlant;
+    public Transform interactAvailable;
 
     public KeyCode keycode;
     public int checking;
@@ -20,6 +21,8 @@ public class InventoryPickup : MonoBehaviour
     private void Start()
     {
         inventory = GetComponent<Inventory>();
+        interactAvailable = gameObject.transform.GetChild(transform.childCount - 1);
+        interactAvailable.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -37,9 +40,15 @@ public class InventoryPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
+        if (other.CompareTag("plant") || ((other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber")) && other.GetComponent<GrownPlantsScript>().refresh))
         {
+            //make seperate interactavailable for watering
             currentPlant = other.gameObject;
+            interactAvailable.gameObject.SetActive(true);
+        }
+        else if (other.CompareTag("Interactable") || (other.CompareTag("Placed") && other.GetComponent<ItemTypes>().refresh) || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
+        {
+            interactAvailable.gameObject.SetActive(true);
         }
     }
 
@@ -48,11 +57,24 @@ public class InventoryPickup : MonoBehaviour
         if (other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
         {
             currentPlant = null;
+            interactAvailable.gameObject.SetActive(false);
+        }
+        else if (other.CompareTag("Interactable") || other.CompareTag("Placed") || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
+        {
+            interactAvailable.gameObject.SetActive(false);
         }
     }
 
     void OnTriggerStay2D(Collider2D other)
     {
+        if(other.GetComponent<ItemTypes>().waterDrinkThingy || other.GetComponent<ItemTypes>().ores || other.GetComponent<ItemTypes>().fiber || other.GetComponent<ItemTypes>().fruit1|| other.GetComponent<ItemTypes>().fruit2 || other.CompareTag("Placeable"))
+        {
+            interactAvailable.gameObject.SetActive(true);
+        }
+        else
+        {
+            interactAvailable.gameObject.SetActive(false);
+        }
         if (pressedKey)
         {
             //NON STACKABLE OBJECTS
