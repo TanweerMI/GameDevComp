@@ -1,5 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ProgressBar : MonoBehaviour
 {
@@ -76,6 +78,15 @@ public class ProgressBar : MonoBehaviour
         {
             bar.color = BarColor;
             Debug.Log(".");
+        }
+
+        IEnumerator ZeroTimer()
+        {
+            yield return new WaitForSeconds(10f);
+            if (roundedValue <= 0)
+            {
+                SceneManager.LoadScene("restartScreen");
+            }
         }
     }
 }
