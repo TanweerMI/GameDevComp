@@ -214,6 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weather: {fileID: 0}
   bedSleep: {fileID: 0}
+  player: {fileID: 0}
   fiberObj: {fileID: 4131958551647776740, guid: 65893e004615513409faaf885b7ddc76, type: 3}
   orangeObj: {fileID: 4131958551647776740, guid: a0a71d1586ba0464f81d06fa51019ae8, type: 3}
   wheatObj: {fileID: 4131958551647776740, guid: 9632b7bb0ce28614f80ee41742c42959, type: 3}
@@ -269,6 +270,10 @@ PrefabInstance:
     - target: {fileID: 4862004638122017730, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
       propertyPath: m_Name
       value: InteractionManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4862004638122017730, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_TagString
+      value: Bushy
       objectReference: {fileID: 0}
     - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
       propertyPath: m_LocalPosition.x

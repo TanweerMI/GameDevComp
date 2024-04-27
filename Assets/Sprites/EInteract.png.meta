@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 33c9fb7168780dd42a54262efabede70
+guid: 44772eeeb219c07478f584c3bebcba56
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7514657468848026368
-    second: original startScreen_0
+      213: -1747924332670114376
+    second: EInteract_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -110,19 +110,6 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
     buildTarget: Windows Store Apps
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -139,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: original startScreen_0
+      name: EInteract_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 490
-        height: 490
+        x: 768
+        y: 261
+        width: 387
+        height: 588
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,8 +140,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00dc390b8d296b790800000000000000
-      internalID: -7514657468848026368
+      spriteID: 8b5afe094102eb7e0800000000000000
+      internalID: -1747924332670114376
       vertices: []
       indices: 
       edges: []
@@ -162,7 +149,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -170,7 +157,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      original startScreen_0: -7514657468848026368
+      EInteract_0: -1747924332670114376
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

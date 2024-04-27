@@ -13,6 +13,7 @@ public class InventoryPickup : MonoBehaviour
     public GameObject fiberButton;
     public GameObject currentPlant;
     public Transform interactAvailable;
+    public Transform interactWater;
 
     public KeyCode keycode;
     public int checking;
@@ -21,8 +22,10 @@ public class InventoryPickup : MonoBehaviour
     private void Start()
     {
         inventory = GetComponent<Inventory>();
-        interactAvailable = gameObject.transform.GetChild(transform.childCount - 1);
+        interactAvailable = gameObject.transform.GetChild(transform.childCount - 2);
         interactAvailable.gameObject.SetActive(false);
+        interactWater = gameObject.transform.GetChild(transform.childCount - 1);
+        interactWater.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -40,16 +43,34 @@ public class InventoryPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("plant") || ((other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber")) && other.GetComponent<GrownPlantsScript>().refresh))
+
+        if(other.CompareTag("plant") || other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber"))
+        {
+            currentPlant = other.gameObject;
+        }
+
+        if ((other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber")) && other.GetComponent<PlantScript>().isWatered == false)
         {
             //make seperate interactavailable for watering
-            currentPlant = other.gameObject;
+            interactWater.gameObject.SetActive(true);
+            interactAvailable.gameObject.SetActive(false);
+        }
+        else if ((other.CompareTag("Bushy") || other.CompareTag("Aloe") || other.CompareTag("Wheat") || other.CompareTag("Fruit") || other.CompareTag("Fiber")) && other.GetComponent<PlantScript>().isWatered && other.GetComponent<GrownPlantsScript>().refresh)
+        {
+            //make seperate interactavailable for watering
+            interactWater.gameObject.SetActive(false);
             interactAvailable.gameObject.SetActive(true);
         }
-        else if (other.CompareTag("Interactable") || (other.CompareTag("Placed") && other.GetComponent<ItemTypes>().refresh) || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
+        else
+        {
+            interactWater.gameObject.SetActive(false);
+            interactAvailable.gameObject.SetActive(false);
+        }
+        if (other.CompareTag("plant") || other.CompareTag("Interactable") || (other.CompareTag("Placed") && other.GetComponent<ItemTypes>().refresh) || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
         {
             interactAvailable.gameObject.SetActive(true);
         }
+
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -58,6 +79,7 @@ public class InventoryPickup : MonoBehaviour
         {
             currentPlant = null;
             interactAvailable.gameObject.SetActive(false);
+            interactWater.gameObject.SetActive(false);
         }
         else if (other.CompareTag("Interactable") || other.CompareTag("Placed") || other.CompareTag("OreDest") || other.CompareTag("oasisDest"))
         {

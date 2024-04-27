@@ -415,6 +415,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 92847457}
   m_CullTransparentMesh: 1
+--- !u!224 &96027258 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5690140429779565748, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
+  m_PrefabInstance: {fileID: 6827514112244510502}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &119329637
 GameObject:
   m_ObjectHideFlags: 0
@@ -1452,6 +1457,10 @@ PrefabInstance:
     - target: {fileID: 4862004638122017730, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
       propertyPath: m_Name
       value: InteractionManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4862004638122017730, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
+      propertyPath: m_TagString
+      value: Interactable
       objectReference: {fileID: 0}
     - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -67108,7 +67117,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.8100743, y: -1.1341039}
+  m_Offset: {x: 0.8100743, y: -0.71648794}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -67118,7 +67127,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.6201487, y: 3.2682078}
+  m_Size: {x: 2.6201487, y: 2.4329762}
   m_EdgeRadius: 0
 --- !u!1 &1132508450
 GameObject:
@@ -69253,6 +69262,11 @@ Transform:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7222258018588604176, guid: 29614f05f35095046ab3b6eb4212acbc, type: 3}
   m_PrefabInstance: {fileID: 992423836}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1451755198 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7740438757346630660, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
+  m_PrefabInstance: {fileID: 6827514112244510502}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1478327021
 GameObject:
@@ -73879,10 +73893,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3402082117116464965, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4616853767811851157, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: 'slots.Array.data[0]'
       value: 
@@ -73929,7 +73939,7 @@ PrefabInstance:
       objectReference: {fileID: 1520313189}
     - target: {fileID: 6784122569407326901, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.2
+      value: -0.04
       objectReference: {fileID: 0}
     - target: {fileID: 6784122569407326901, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: m_LocalPosition.y
@@ -73967,6 +73977,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8332687743129459629, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
+      propertyPath: interactWater
+      value: 
+      objectReference: {fileID: 96027258}
+    - target: {fileID: 8332687743129459629, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
+      propertyPath: interactAvailable
+      value: 
+      objectReference: {fileID: 1451755198}
     - target: {fileID: 9081972429926317870, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: m_Name
       value: Player
