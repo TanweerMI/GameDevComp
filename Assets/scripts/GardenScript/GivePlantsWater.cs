@@ -6,12 +6,15 @@ public class GivePlantsWater : MonoBehaviour
 {
     public PlantMenu plantMenu;
     public PlantScript plantScript;
+    public AudioSource src;
+    public AudioClip clip;
 
 
     void Start()
     {
         plantMenu = FindObjectOfType<PlantMenu>();
         plantScript = FindAnyObjectByType<PlantScript>();
+        src = FindAnyObjectByType<AudioSource>();
     }
 
 
@@ -22,6 +25,8 @@ public class GivePlantsWater : MonoBehaviour
         if (plantMenu.currentPlant != null)
         {
             plantMenu.currentPlant.GetComponent<PlantScript>().isWatered = true;
+            src.clip = clip;
+            src.Play();
             Destroy(gameObject);
         }
 	}

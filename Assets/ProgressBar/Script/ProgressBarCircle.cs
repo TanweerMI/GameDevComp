@@ -27,7 +27,7 @@ public class ProgressBarCircle : MonoBehaviour {
 
     private Image bar, barBackground,Mask;
     private float nextPlay;
-    private AudioSource audiosource;
+    public AudioSource audiosource;
     private Text txtTitle;
     private float barValue;
     public float BarValue
@@ -110,7 +110,8 @@ public class ProgressBarCircle : MonoBehaviour {
             if (Alert >= barValue && Time.time > nextPlay)
             {
                 nextPlay = Time.time + RepearRate;
-                audiosource.PlayOneShot(sound);
+                audiosource.clip = sound;
+                audiosource.Play();
             }
         }
     }
