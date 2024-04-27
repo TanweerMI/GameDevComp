@@ -24,7 +24,7 @@ public class DialogueBaseTrigger : MonoBehaviour {
 	}
 
 	private void OnTriggerEnter2D(Collider2D collision) {
-		if (exited && !doneInteraction) {
+		if (exited && !doneInteraction && (collision.gameObject.GetComponent<Inventory>().slots[0].GetComponentInChildren<ItemTypes>().waterDrinkThingy || collision.gameObject.GetComponent<Inventory>().slots[1].GetComponentInChildren<ItemTypes>().waterDrinkThingy || collision.gameObject.GetComponent<Inventory>().slots[2].GetComponentInChildren<ItemTypes>().waterDrinkThingy)) {
 			dialoguess.enable();
 			//baseDialogue.gameObject.SetActive(true); //base game object enabled for dialogue
 			dialoguess.gameObject.SetActive(true);

@@ -2,14 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class disableOnStart : MonoBehaviour { 
+public class disableOnStart : MonoBehaviour {
+
+    public GameObject[] dialogues;
+    public Dialogue sleepDialogue;
+
 	// Start is called before the first frame update
-	void Start() {
-        gameObject.SetActive(false);
+	void Start()
+    {
+        sleepDialogue= dialogues[1].GetComponent<Dialogue>();
+        foreach (GameObject dialogue in dialogues)
+        { 
+            dialogue.SetActive(false);
+        }
     }
 
-    // Update is called once per frame
-    void Update() { 
-        
+    public void SleepAttempt()
+    {
+        sleepDialogue.enable();
+        dialogues[1].SetActive(true);
     }
 }

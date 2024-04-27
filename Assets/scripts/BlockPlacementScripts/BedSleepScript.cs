@@ -12,6 +12,7 @@ public class BedSleepScript : MonoBehaviour
     public ProgressBar hungerBar;
     public ProgressBar thirstBar;
     public ProgressBar oxyBar;
+    public disableOnStart disableOnStart;
 
     public float fadeDuration = 2f;
     public float barDec = 5f;
@@ -39,6 +40,7 @@ public class BedSleepScript : MonoBehaviour
         if (postController == null) {
             postController = FindObjectOfType<postProcessCameraController>();
 		}
+        disableOnStart = FindAnyObjectByType<disableOnStart>();
         /*
         if (OasisObjectSpawner == null) {
             OasisObjectSpawner = FindObjectOfType<ObjectSpawner>();
@@ -95,6 +97,10 @@ public class BedSleepScript : MonoBehaviour
     public void SleepAction() {
         if (oxyBar.BarValue <= 50f) {
             isSleeping = true;
+        }
+        else
+        {
+            disableOnStart.SleepAttempt();
         }
     }
 }
