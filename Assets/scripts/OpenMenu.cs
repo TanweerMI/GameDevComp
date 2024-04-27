@@ -15,6 +15,9 @@ public class OpenMenu : MonoBehaviour
     public GameObject crafterMenu;
     public Transform crafterPos;
     public GameObject condenser;
+
+    public AudioClip sfx;
+    public AudioSource sfxSource;
     //oxygen upgrades
 
     void Start()
@@ -42,9 +45,10 @@ public class OpenMenu : MonoBehaviour
         {
             //show location of supplies
             minimap.gameObject.SetActive(true);
-            craftingMat.DeleteOres(2,0);
-            crafterMenu.SetActive(false);
-            playerMovement.moveSpeed = prevSpeed;
+            sfxSource.clip = sfx;
+            sfxSource.Play();
+            XButton();
+            craftingMat.DeleteOres(2, 0);
         }
     }
 
@@ -54,9 +58,10 @@ public class OpenMenu : MonoBehaviour
         {
             //upgrade backpack size
             inventory.SlotUpgrade();
-            craftingMat.DeleteOres(1,4);
-            crafterMenu.SetActive(false);
-            playerMovement.moveSpeed = prevSpeed;
+            sfxSource.clip = sfx;
+            sfxSource.Play();
+            XButton();
+            craftingMat.DeleteOres(1, 4);
         }
     }
     public void Choice3()
@@ -65,9 +70,10 @@ public class OpenMenu : MonoBehaviour
         {
             Vector2 objectPos = new Vector2(crafterPos.position.x - 1.17f, crafterPos.position.y);
             Instantiate(condenser, objectPos, Quaternion.identity);
-            craftingMat.DeleteOres(6,2);
-            crafterMenu.SetActive(false);
-            playerMovement.moveSpeed = prevSpeed;
+            sfxSource.clip = sfx;
+            sfxSource.Play();
+            XButton();
+            craftingMat.DeleteOres(6, 2);
         }
     }
 
@@ -78,9 +84,10 @@ public class OpenMenu : MonoBehaviour
             //upgrade oxygen size
             weather.norOxyDecRate = 2;
             weather.coldOxyDecRate = 3.2f;
-            craftingMat.DeleteOres(10,0);
-            crafterMenu.SetActive(false);
-            playerMovement.moveSpeed = prevSpeed;
+            sfxSource.clip = sfx;
+            sfxSource.Play();
+            XButton();
+            craftingMat.DeleteOres(10, 0);
         }
     }
 
