@@ -40,7 +40,6 @@ public class BedSleepScript : MonoBehaviour
         if (postController == null) {
             postController = FindObjectOfType<postProcessCameraController>();
 		}
-        disableOnStart = FindAnyObjectByType<disableOnStart>();
         /*
         if (OasisObjectSpawner == null) {
             OasisObjectSpawner = FindObjectOfType<ObjectSpawner>();
