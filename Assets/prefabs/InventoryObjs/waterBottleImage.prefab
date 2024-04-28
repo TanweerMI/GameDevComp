@@ -189,5 +189,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   plantMenu: {fileID: 0}
   plantScript: {fileID: 0}
-  src: {fileID: 0}
+  src: {fileID: 9101559238752594060, guid: 022844e9025ae7c45b67ca723c218d9f, type: 3}
   clip: {fileID: 8300000, guid: 36bf7fc0e18dbe04a8602ca1f4cbb4fa, type: 3}

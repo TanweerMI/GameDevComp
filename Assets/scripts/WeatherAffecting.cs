@@ -7,14 +7,15 @@ using UnityEngine.SceneManagement;
 
 public class WeatherAffecting : MonoBehaviour {
 
-    
+
     public postProcessCameraController pVol;
+    public float countdown;
     public int restartBuildIndexl = 3;
 
     [Header("RATES - OXYGEN")]
     public float coldOxyDecRate = 1f; //more fast, in cold environment
-    //public float hotOxyDecRate = 0.5f; //less fast, in hot environment
-    
+                                      //public float hotOxyDecRate = 0.5f; //less fast, in hot environment
+
     [Header("RATES - THIRST")]
     //public float coldThirstDecRate = 0.5f; // less fast in cold environment
     public float hotThirstDecRate = 1f; // more fast in hot environment
@@ -25,7 +26,7 @@ public class WeatherAffecting : MonoBehaviour {
     public float norOxyDecRate = 1.3f;
     public float norHungerDecRate = 1.3f;
     public float norThirsDecRate = 1.3f;
-    
+
     [Header("START VALS")]
     public float OxyStartVal = 100f;
     public float ThirstStartVal = 100f;
@@ -42,6 +43,12 @@ public class WeatherAffecting : MonoBehaviour {
     public bool isInCold;
     public bool isInHot;
     public bool inBase;
+
+    [Header("Audio")]
+    public AudioClip clip;
+    public AudioSource src;
+    public AudioSource astronaut;
+    public AudioClip breathing;
 
 
     private void OnTriggerExit2D(Collider2D collision) {
@@ -93,6 +100,7 @@ public class WeatherAffecting : MonoBehaviour {
         oxygenBar.BarValue = OxyStartVal;
         healthBar.BarValue = HealthStartVal;
         hungerBar.BarValue = HungerStartVal;
+        src = GetComponent<AudioSource>();
 
 	}
 
@@ -103,7 +111,12 @@ public class WeatherAffecting : MonoBehaviour {
         }
 
         //OUTSIDE BASES
-        
+        if (inBase)
+        {
+            astronaut.clip = breathing;
+            astronaut.Play();
+        }
+
         //COLD WEATHER
         if (isInCold) {
             oxygenBar.BarValue -= coldOxyDecRate * Time.deltaTime; //faster 
@@ -141,5 +154,17 @@ public class WeatherAffecting : MonoBehaviour {
         if (healthBar.BarValue <= 0f) {
             SceneManager.LoadScene(restartBuildIndexl);
 		}
+
+        countdown -= Time.deltaTime;
+        if (countdown <= 0 && (oxygenBar.BarValue <= 20f || thirstBar.BarValue <= 20f || hungerBar.BarValue <= 20f))
+        {
+            src.clip = clip;
+            src.Play();
+            countdown = 2f;
+        }
+        else if(oxygenBar.BarValue >= 20f && thirstBar.BarValue >= 20f && hungerBar.BarValue >= 20f)
+        {
+            src.Stop();
+        }
     }
 }

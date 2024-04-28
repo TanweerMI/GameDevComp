@@ -113,6 +113,10 @@ public class ProgressBarCircle : MonoBehaviour {
                 audiosource.clip = sound;
                 audiosource.Play();
             }
+            else
+            {
+                audiosource.Stop();
+            }
         }
     }
 
