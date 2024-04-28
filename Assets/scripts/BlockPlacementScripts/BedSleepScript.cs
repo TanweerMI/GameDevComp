@@ -27,7 +27,7 @@ public class BedSleepScript : MonoBehaviour
     // Start is called before the first frame update
     void Start() {
         currentDuration = fadeDuration;
-
+        disableOnStart = FindAnyObjectByType<disableOnStart>();
         if (interactionBool == null) {
             interactionBool = FindObjectOfType<InteractScript>();
         }

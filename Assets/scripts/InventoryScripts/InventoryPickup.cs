@@ -14,13 +14,16 @@ public class InventoryPickup : MonoBehaviour
     public GameObject currentPlant;
     public Transform interactAvailable;
     public Transform interactWater;
+    public disableOnStart disableOnStart;
 
     public KeyCode keycode;
     public int checking;
     public bool pressedKey;
+    public bool picked;
 
     private void Start()
     {
+        disableOnStart = FindAnyObjectByType<disableOnStart>();
         inventory = GetComponent<Inventory>();
         interactAvailable = gameObject.transform.GetChild(transform.childCount - 2);
         interactAvailable.gameObject.SetActive(false);
@@ -220,6 +223,11 @@ public class InventoryPickup : MonoBehaviour
                         Destroy(other.gameObject);
                         break;
                     }
+                }
+                if (!picked)
+                {
+                    disableOnStart.WaterPick();
+                    picked = true;
                 }
             }
         }
