@@ -149,8 +149,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 108
-        height: 130
+        width: 957
+        height: 261
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -168,10 +168,10 @@ TextureImporter:
       name: title_1
       rect:
         serializedVersion: 2
-        x: 108
+        x: 15
         y: 0
-        width: 114
-        height: 122
+        width: 209
+        height: 236
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -189,10 +189,10 @@ TextureImporter:
       name: title_2
       rect:
         serializedVersion: 2
-        x: 218
-        y: 8
-        width: 88
-        height: 105
+        x: 193
+        y: 0
+        width: 170
+        height: 223
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -210,10 +210,10 @@ TextureImporter:
       name: title_3
       rect:
         serializedVersion: 2
-        x: 307
-        y: 17
-        width: 44
-        height: 106
+        x: 335
+        y: 0
+        width: 149
+        height: 214
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -231,10 +231,10 @@ TextureImporter:
       name: title_4
       rect:
         serializedVersion: 2
-        x: 351
-        y: 14
-        width: 114
-        height: 116
+        x: 451
+        y: 83
+        width: 60
+        height: 141
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -252,10 +252,10 @@ TextureImporter:
       name: title_5
       rect:
         serializedVersion: 2
-        x: 442
-        y: 0
-        width: 115
-        height: 122
+        x: 508
+        y: 80
+        width: 150
+        height: 153
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -273,10 +273,10 @@ TextureImporter:
       name: title_6
       rect:
         serializedVersion: 2
-        x: 530
-        y: 14
-        width: 112
-        height: 116
+        x: 597
+        y: 0
+        width: 210
+        height: 223
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -1183305134407277862}
   - component: {fileID: 1085028790084856459}
   - component: {fileID: -2017869296968283575}
+  - component: {fileID: 5862220459441004088}
   m_Layer: 0
   m_Name: AloeVera
   m_TagString: Aloe
@@ -219,6 +220,42 @@ MonoBehaviour:
   orangeObj: {fileID: 4131958551647776740, guid: a0a71d1586ba0464f81d06fa51019ae8, type: 3}
   wheatObj: {fileID: 4131958551647776740, guid: 9632b7bb0ce28614f80ee41742c42959, type: 3}
   refresh: 0
+--- !u!58 &5862220459441004088
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616774573242562509}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 5
 --- !u!1001 &7522654740315336325
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -273,7 +310,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4862004638122017730, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
       propertyPath: m_TagString
-      value: Aloe
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 6197959667063490061, guid: c31f4c64ef1d11449978adf81c62c6dc, type: 3}
       propertyPath: m_LocalPosition.x
