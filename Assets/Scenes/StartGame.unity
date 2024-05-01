@@ -62610,8 +62610,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 76
+  m_fontSizeBase: 76
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -63840,7 +63840,9 @@ MonoBehaviour:
   aloeVera: {fileID: 9182035139883121883, guid: e9e30aaea493f93489fde6355d610871, type: 3}
   jutePlant: {fileID: 9182035139883121883, guid: dcd48fb417e13e145b78271ca79c3024, type: 3}
   currentPlant: {fileID: 0}
+  firstTime: 0
   prevSpeed: 0
+  disableOnStart: {fileID: 0}
 --- !u!224 &558967346 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 224763426186284840, guid: 5eefba205a58c8c4a937c97b87c185a3, type: 3}
@@ -67445,6 +67447,58 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1490973, y: 0.43884936}
   m_EdgeRadius: 0
+--- !u!1 &1057842542
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1057842544}
+  - component: {fileID: 1057842543}
+  m_Layer: 0
+  m_Name: explore dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1057842543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057842542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba0b6e48dd2a6349a91da67619ce007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textComponent: {fileID: 446047241}
+  lines:
+  - 'I should collect water for the plants
+
+'
+  enabled: 0
+  over: 0
+  dialogueCanvas: {fileID: 390937202}
+--- !u!4 &1057842544
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057842542}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1629401329}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1062124596 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 114769781544105922, guid: 5eefba205a58c8c4a937c97b87c185a3, type: 3}
@@ -71112,6 +71166,7 @@ Transform:
   m_Children:
   - {fileID: 1042225497}
   - {fileID: 122441701}
+  - {fileID: 1057842544}
   - {fileID: 1349494598}
   - {fileID: 1297177746}
   - {fileID: 390937199}
@@ -71133,8 +71188,10 @@ MonoBehaviour:
   - {fileID: 122441700}
   - {fileID: 1349494597}
   - {fileID: 1297177744}
+  - {fileID: 1057842542}
   sleepDialogue: {fileID: 0}
   waterDialogue: {fileID: 0}
+  gatherDialogue: {fileID: 0}
 --- !u!1 &1651562810
 GameObject:
   m_ObjectHideFlags: 0

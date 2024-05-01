@@ -13,16 +13,20 @@ public class PlantMenu : MonoBehaviour
     public GameObject jutePlant;
     public GameObject currentPlant;
 
+    public bool firstTime;
     public float prevSpeed;
 
+    public disableOnStart disableOnStart;
     InventoryPickup inventory;
     PlayerMovement playerMovement;
 
     void Start()
     {
+        firstTime = true;
         menu.SetActive(false);
         inventory = player.GetComponent<InventoryPickup>();
         playerMovement = player.GetComponent<PlayerMovement>();
+        disableOnStart=FindAnyObjectByType<disableOnStart>();
         prevSpeed = playerMovement.moveSpeed;
     }
 
@@ -48,6 +52,11 @@ public class PlantMenu : MonoBehaviour
         Instantiate(bushyPlant, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
+        if (firstTime)
+        {
+            disableOnStart.GatherWater();
+            firstTime = false;
+        }
     }
 
     public void ChoiceSelection2()
@@ -55,6 +64,11 @@ public class PlantMenu : MonoBehaviour
         Instantiate(foodPlant1, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
+        if (firstTime)
+        {
+            disableOnStart.GatherWater();
+            firstTime = false;
+        }
     }
 
     public void ChoiceSelection3()
@@ -62,6 +76,11 @@ public class PlantMenu : MonoBehaviour
         Instantiate(foodPlant2, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
+        if (firstTime)
+        {
+            disableOnStart.GatherWater();
+            firstTime = false;
+        }
     }
 
     public void ChoiceSelection4()
@@ -69,11 +88,21 @@ public class PlantMenu : MonoBehaviour
         Instantiate(aloeVera, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
+        if (firstTime)
+        {
+            disableOnStart.GatherWater();
+            firstTime = false;
+        }
     }
     public void ChoiceSelection5()
     {
         Instantiate(jutePlant, currentPlant.transform.position, currentPlant.transform.rotation);
         Destroy(currentPlant);
         XButton();
+        if (firstTime)
+        {
+            disableOnStart.GatherWater();
+            firstTime = false;
+        }
     }
 }
