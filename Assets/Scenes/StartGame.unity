@@ -74797,6 +74797,10 @@ PrefabInstance:
       propertyPath: Loop
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1800812740558951045, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
+      propertyPath: MinDistance
+      value: 0.98968136
+      objectReference: {fileID: 0}
     - target: {fileID: 4616853767811851157, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: 'slots.Array.data[0]'
       value: 
@@ -74843,15 +74847,19 @@ PrefabInstance:
       objectReference: {fileID: 1520313189}
     - target: {fileID: 6784122569407326901, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.17
+      value: 0.15315728
+      objectReference: {fileID: 0}
+    - target: {fileID: 6784122569407326901, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.13591161
       objectReference: {fileID: 0}
     - target: {fileID: 6784122569407326901, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.052
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6784122569407326901, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.251
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: 6784122569407326901, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: m_LocalPosition.z
