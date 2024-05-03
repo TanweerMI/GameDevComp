@@ -42,6 +42,8 @@ public class InventoryPickup : MonoBehaviour
             pressedKey = false;
         }
         checking = 0;
+        interactAvailable.transform.rotation = Quaternion.identity;
+        interactWater.transform.rotation = Quaternion.identity;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
