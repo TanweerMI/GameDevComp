@@ -47,14 +47,14 @@ public class ItemTypes : MonoBehaviour
 
     public void Wheat()
     {
-        weather.hungerBar.BarValue += 25;
+        weather.hungerBar.BarValue += 30;
         Destroy(gameObject);
     }
 
     public void Fruit()
     {
-        weather.hungerBar.BarValue += 15;
-        weather.thirstBar.BarValue += 10;
+        weather.hungerBar.BarValue += 20;
+        weather.thirstBar.BarValue += 5;
         Destroy(gameObject);
 
     }

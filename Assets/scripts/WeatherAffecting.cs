@@ -156,7 +156,7 @@ public class WeatherAffecting : MonoBehaviour {
 		}
 
         countdown -= Time.deltaTime;
-        if (countdown <= 0 && (oxygenBar.BarValue <= 20f || thirstBar.BarValue <= 20f || hungerBar.BarValue <= 20f))
+        if (countdown <= 0 && ((oxygenBar.BarValue <= 20f && !inBase) || thirstBar.BarValue <= 20f || hungerBar.BarValue <= 20f))
         {
             src.clip = clip;
             src.Play();

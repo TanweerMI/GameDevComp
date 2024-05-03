@@ -54,14 +54,14 @@ public class OpenMenu : MonoBehaviour
 
     public void Choice2()
     {
-        if (craftingMat.fiberCount >= 4 && craftingMat.oreCount >= 1)
+        if (craftingMat.fiberCount >= 3 && craftingMat.oreCount >= 1)
         {
             //upgrade backpack size
             inventory.SlotUpgrade();
             sfxSource.clip = sfx;
             sfxSource.Play();
             XButton();
-            craftingMat.DeleteOres(1, 4);
+            craftingMat.DeleteOres(1, 3);
         }
     }
     public void Choice3()
@@ -82,7 +82,7 @@ public class OpenMenu : MonoBehaviour
         if (craftingMat.oreCount >= 10)
         {
             //upgrade oxygen size
-            weather.norOxyDecRate = 2;
+            weather.norOxyDecRate = 1.7f;
             weather.coldOxyDecRate = 3.2f;
             sfxSource.clip = sfx;
             sfxSource.Play();

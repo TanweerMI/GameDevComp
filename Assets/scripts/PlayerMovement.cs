@@ -32,28 +32,35 @@ public class PlayerMovement : MonoBehaviour {
             audioSource.clip = clip;
             audioSource.Play();
         }
-        if (Mathf.Abs(rb.velocity.x) > 0)
+
+        if (rb.velocity.x < 0)
+        {
+            animator.SetFloat("Speed", rb.velocity.x);
+            animator.SetFloat("SpeedY", -5);
+            animator.SetBool("Left", true);
+        }
+        else if (rb.velocity.x > 0)
         {
             animator.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
             animator.SetFloat("SpeedY", 5);
+            animator.SetBool("Left", false);
         }
-        else if (Mathf.Abs(rb.velocity.y) > 0)
+        else if (rb.velocity.y > 0)
         {
             animator.SetFloat("SpeedY", Mathf.Abs(rb.velocity.y));
             animator.SetFloat("Speed", 5);
+            animator.SetBool("Left", false);
+        }
+        else if (rb.velocity.y < 0)
+        {
+            animator.SetFloat("SpeedY", rb.velocity.y);
+            animator.SetFloat("Speed", -5);
+            animator.SetBool("Left", true);
         }
         else
         {
             animator.SetFloat("SpeedY", 0);
             animator.SetFloat("Speed", 0);
-        }
-        if (rb.velocity.x < 0)
-        {
-            gameObject.transform.localRotation = Quaternion.Euler(0, -180, 0);
-        }
-        else if (rb.velocity.x > 0)
-        {
-            gameObject.transform.localRotation = Quaternion.Euler(0, 0, 0);
         }
     }
 
