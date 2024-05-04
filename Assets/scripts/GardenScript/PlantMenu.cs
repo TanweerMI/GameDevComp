@@ -13,6 +13,7 @@ public class PlantMenu : MonoBehaviour
     public GameObject jutePlant;
     public GameObject currentPlant;
 
+    public int plantCount;
     public bool firstTime;
     public float prevSpeed;
 
