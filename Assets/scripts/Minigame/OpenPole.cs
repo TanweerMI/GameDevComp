@@ -7,6 +7,7 @@ public class OpenPole : MonoBehaviour
     public GameObject[] shining;
     public PlayerMovement player;
 
+    public bool brokeDown;
     public float prevSpeed;
     public int selection1;
     public int selection2;
@@ -25,13 +26,16 @@ public class OpenPole : MonoBehaviour
 
     public void ActivateMenu()
     {
-        player.moveSpeed = 0;
-        gameObject.SetActive(true);
-        foreach (GameObject item in shining)
+        if (brokeDown)
         {
-            item.SetActive(false);
+            player.moveSpeed = 0;
+            gameObject.SetActive(true);
+            foreach (GameObject item in shining)
+            {
+                item.SetActive(false);
+            }
+            StartCoroutine(ButtonSelect());
         }
-        StartCoroutine(ButtonSelect());
     }
 
     IEnumerator ButtonSelect()
@@ -171,6 +175,7 @@ public class OpenPole : MonoBehaviour
         if (counter >= 4 && correct)
         {
             counter = 0;
+            brokeDown = false;
             DeactivateMenu();
         }
     }

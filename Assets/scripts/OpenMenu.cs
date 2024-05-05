@@ -9,6 +9,8 @@ public class OpenMenu : MonoBehaviour
     public Inventory inventory;
     public CraftingMatCheck craftingMat;
     public WeatherAffecting weather;
+    public OpenPole openPole;
+    public disableOnStart disableOnStart;
 
     public float prevSpeed;
     public GameObject minimap;
@@ -26,6 +28,8 @@ public class OpenMenu : MonoBehaviour
         inventory = FindAnyObjectByType<Inventory>();
         craftingMat = FindAnyObjectByType<CraftingMatCheck>();
         weather = FindAnyObjectByType<WeatherAffecting>();
+        openPole = FindAnyObjectByType<OpenPole>();
+        disableOnStart = FindAnyObjectByType<disableOnStart>();
         prevSpeed = playerMovement.moveSpeed;
         crafterMenu.SetActive(false);
         minimap.gameObject.SetActive(false);
@@ -34,8 +38,15 @@ public class OpenMenu : MonoBehaviour
 
     public void PlayerInteract()
     {
-        crafterMenu.SetActive(true);
-        playerMovement.moveSpeed = 0;
+        if (!openPole.brokeDown)
+        {
+            crafterMenu.SetActive(true);
+            playerMovement.moveSpeed = 0;
+        }
+        else
+        {
+            disableOnStart.CrafterBroke();
+        }
     }
 
 

@@ -14,6 +14,7 @@ public class BedSleepScript : MonoBehaviour
     public ProgressBar oxyBar;
     public disableOnStart disableOnStart;
     public EndGame endGame;
+    public OpenPole openPole;
 
     public float fadeDuration = 2f;
     public float barDec = 5f;
@@ -29,6 +30,7 @@ public class BedSleepScript : MonoBehaviour
     void Start() {
         currentDuration = fadeDuration;
         disableOnStart = FindAnyObjectByType<disableOnStart>();
+        openPole = FindAnyObjectByType<OpenPole>();
         endGame = FindAnyObjectByType<EndGame>();
         if (interactionBool == null) {
             interactionBool = FindObjectOfType<InteractScript>();
@@ -81,6 +83,11 @@ public class BedSleepScript : MonoBehaviour
                 BlueOreobjectSpawner.canSpawn = true;
                 fadee.fadeOutt();
                 endGame.CheckGrowth();
+                int breakdown = Random.Range(1, 10);
+                if (breakdown == 10)
+                {
+                    openPole.brokeDown = true;
+                }
                 currentDuration = fadeDuration;
                 hasSlept = true;
                 isSleeping = false;

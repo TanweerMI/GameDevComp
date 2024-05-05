@@ -8,13 +8,15 @@ public class disableOnStart : MonoBehaviour {
     public Dialogue sleepDialogue;
     public Dialogue waterDialogue;
     public Dialogue gatherDialogue;
+    public Dialogue crafterDialogue;
 
-	// Start is called before the first frame update
-	void Start()
+    // Start is called before the first frame update
+    void Start()
     {
         sleepDialogue = dialogues[1].GetComponent<Dialogue>();
         waterDialogue = dialogues[2].GetComponent<Dialogue>();
         gatherDialogue = dialogues[3].GetComponent<Dialogue>();
+        crafterDialogue = dialogues[4].GetComponent<Dialogue>();
         foreach (GameObject dialogue in dialogues)
         { 
             dialogue.SetActive(false);
@@ -37,5 +39,11 @@ public class disableOnStart : MonoBehaviour {
     {
         gatherDialogue.enable();
         dialogues[3].SetActive(true);
+    }
+
+    public void CrafterBroke()
+    {
+        crafterDialogue.enable();
+        dialogues[4].SetActive(true);
     }
 }
