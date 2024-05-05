@@ -15,6 +15,7 @@ public class BedSleepScript : MonoBehaviour
     public disableOnStart disableOnStart;
     public EndGame endGame;
     public OpenPole openPole;
+    public OpenMenu openMenu;
 
     public float fadeDuration = 2f;
     public float barDec = 5f;
@@ -32,6 +33,7 @@ public class BedSleepScript : MonoBehaviour
         disableOnStart = FindAnyObjectByType<disableOnStart>();
         openPole = FindAnyObjectByType<OpenPole>();
         endGame = FindAnyObjectByType<EndGame>();
+        openMenu = FindAnyObjectByType<OpenMenu>();
         if (interactionBool == null) {
             interactionBool = FindObjectOfType<InteractScript>();
         }
@@ -87,6 +89,10 @@ public class BedSleepScript : MonoBehaviour
                 if (breakdown == 10)
                 {
                     openPole.brokeDown = true;
+                }
+                if (!openMenu.craftedMini)
+                {
+                    disableOnStart.NoMinimap();
                 }
                 currentDuration = fadeDuration;
                 hasSlept = true;

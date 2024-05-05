@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Bits: 1
   objectToPlace: {fileID: 1374658027256970420, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
   condenser: {fileID: 0}
-  grid: {fileID: 0}
+  grid: {fileID: 1428075416349370108, guid: 69b34d7e2b700a049a30ef481c8ba46d, type: 3}
 --- !u!4 &77490168
 Transform:
   m_ObjectHideFlags: 0
@@ -874799,11 +874799,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7426315791800415792, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.1784506
+      value: -4.87
       objectReference: {fileID: 0}
     - target: {fileID: 7426315791800415792, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -9.209207
+      value: -10.35
       objectReference: {fileID: 0}
     - target: {fileID: 7426315791800415792, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
       propertyPath: m_LocalPosition.z
@@ -874873,7 +874873,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textComponent: {fileID: 446047241}
   lines:
-  - It's not working. I should calibrate the solar panels
+  - Doesn't seem to be working. I should calibrate the solar panels
   enabled: 0
   over: 0
   dialogueCanvas: {fileID: 390937202}
@@ -1746071,7 +1746071,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textComponent: {fileID: 446047241}
   lines:
-  - 'I should collect water for the plants
+  - 'I need to collect water for the plants
 
 '
   enabled: 0
@@ -1746534,6 +1746534,7 @@ MonoBehaviour:
   openPole: {fileID: 0}
   disableOnStart: {fileID: 0}
   prevSpeed: 0
+  craftedMini: 0
   minimap: {fileID: 92847457}
   crafterMenu: {fileID: 148738776}
   crafterPos: {fileID: 1132911859}
@@ -1746661,6 +1746662,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1139216538}
   m_CullTransparentMesh: 1
+--- !u!1 &1160282701
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1160282703}
+  - component: {fileID: 1160282702}
+  m_Layer: 0
+  m_Name: no mini dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1160282702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160282701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba0b6e48dd2a6349a91da67619ce007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textComponent: {fileID: 446047241}
+  lines:
+  - My terrain scanner seems to be damaged from the fire
+  - I'm gonna have to craft a new one
+  enabled: 0
+  over: 0
+  dialogueCanvas: {fileID: 390937202}
+--- !u!4 &1160282703
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160282701}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1629401329}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1164566011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1748112,11 +1748164,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7426315791800415792, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.520743
+      value: 6.8
       objectReference: {fileID: 0}
     - target: {fileID: 7426315791800415792, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -9.089052
+      value: -8.03
       objectReference: {fileID: 0}
     - target: {fileID: 7426315791800415792, guid: a88d66ec3db714d4f82f0c9b0904f573, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1748245,6 +1748297,7 @@ MonoBehaviour:
   disableOnStart: {fileID: 0}
   endGame: {fileID: 0}
   openPole: {fileID: 0}
+  openMenu: {fileID: 0}
   fadeDuration: 2
   barDec: 5
   oxyBarVal: 100
@@ -2618121,6 +2618174,7 @@ Transform:
   - {fileID: 1349494598}
   - {fileID: 1297177746}
   - {fileID: 678980505}
+  - {fileID: 1160282703}
   - {fileID: 390937199}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2618142,10 +2618196,69 @@ MonoBehaviour:
   - {fileID: 1297177744}
   - {fileID: 1057842542}
   - {fileID: 678980503}
+  - {fileID: 1160282701}
   sleepDialogue: {fileID: 0}
   waterDialogue: {fileID: 0}
   gatherDialogue: {fileID: 0}
   crafterDialogue: {fileID: 0}
+  miniDialogue: {fileID: 0}
+--- !u!1001 &1632207003
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.15222758
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.4376674
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 773590182299596316, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1374658027256970420, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
+      propertyPath: m_Name
+      value: condenserObject
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5a1ce0048ffc2214cbe4013bf8b3f927, type: 3}
 --- !u!1 &1651562810
 GameObject:
   m_ObjectHideFlags: 0
@@ -2622970,3 +2623083,4 @@ SceneRoots:
   - {fileID: 1294293313}
   - {fileID: 131445666}
   - {fileID: 1861049587}
+  - {fileID: 1632207003}

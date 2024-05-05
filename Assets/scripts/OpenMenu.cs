@@ -13,6 +13,7 @@ public class OpenMenu : MonoBehaviour
     public disableOnStart disableOnStart;
 
     public float prevSpeed;
+    public bool craftedMini;
     public GameObject minimap;
     public GameObject crafterMenu;
     public Transform crafterPos;
@@ -56,6 +57,7 @@ public class OpenMenu : MonoBehaviour
         {
             //show location of supplies
             minimap.gameObject.SetActive(true);
+            craftedMini = true;
             sfxSource.clip = sfx;
             sfxSource.Play();
             XButton();
