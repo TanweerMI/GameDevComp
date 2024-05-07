@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerMovement : MonoBehaviour {
 
@@ -12,6 +13,7 @@ public class PlayerMovement : MonoBehaviour {
     Vector2 moveDirection;
     public AudioSource audioSource;
     public AudioClip clip;
+    public KeyCode resetScene;
 
     // Start is called before the first frame update
     void Start() {
@@ -61,6 +63,11 @@ public class PlayerMovement : MonoBehaviour {
         {
             animator.SetFloat("SpeedY", 0);
             animator.SetFloat("Speed", 0);
+        }
+
+        if (Input.GetKeyDown(resetScene))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 

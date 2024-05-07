@@ -2622975,6 +2622975,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.28930092
       objectReference: {fileID: 0}
+    - target: {fileID: 1131206351736932371, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
+      propertyPath: resetScene
+      value: 114
+      objectReference: {fileID: 0}
     - target: {fileID: 1800812740558951045, guid: 7d829846fb7d5c54387cae517d68d2ff, type: 3}
       propertyPath: Loop
       value: 1
