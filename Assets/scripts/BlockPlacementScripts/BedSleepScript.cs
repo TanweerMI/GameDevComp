@@ -86,7 +86,7 @@ public class BedSleepScript : MonoBehaviour
                 fadee.fadeOutt();
                 endGame.CheckGrowth();
                 int breakdown = Random.Range(1, 10);
-                if (breakdown == 10)
+                if (breakdown == 5)
                 {
                     openPole.brokeDown = true;
                 }
@@ -100,7 +100,14 @@ public class BedSleepScript : MonoBehaviour
                 
                 //post processing
                 postController.applyRandomProfile();
-
+                if (postController.isHot)
+                {
+                    disableOnStart.HotWeather();
+                }
+                else if (postController.isCold)
+                {
+                    disableOnStart.ColdWeather();
+                }
                 //setting bar value to original
                 oxyBar.BarValue = oxyBarVal;
             }

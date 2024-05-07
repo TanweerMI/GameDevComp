@@ -54,8 +54,6 @@ public class postProcessCameraController : MonoBehaviour {
                 //NORMAL WEATHER
                 allPostProcessingVolumes[i].enabled = false;
                 Debug.Log("normal weather");
-                isHot = false;
-                isCold = false;
             }
         }
         else {
@@ -70,13 +68,17 @@ public class postProcessCameraController : MonoBehaviour {
         if (masterPostVolume.CompareTag("cold")) {
             isCold = true;
             isHot = false;
-
         }
         else if (masterPostVolume.CompareTag("hot")) {
             isHot = true;
             isCold = false;
         }
 
+        if(randomNumber>=1 && randomNumber <= 4)
+        {
+            isHot = false;
+            isCold = false;
+        }
         //isOn = false;
 
     }

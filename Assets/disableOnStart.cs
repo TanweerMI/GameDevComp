@@ -10,6 +10,8 @@ public class disableOnStart : MonoBehaviour {
     public Dialogue gatherDialogue;
     public Dialogue crafterDialogue;
     public Dialogue miniDialogue;
+    public Dialogue hotDialogue;
+    public Dialogue coldDialogue;
 
     // Start is called before the first frame update
     void Start()
@@ -19,6 +21,8 @@ public class disableOnStart : MonoBehaviour {
         gatherDialogue = dialogues[3].GetComponent<Dialogue>();
         crafterDialogue = dialogues[4].GetComponent<Dialogue>();
         miniDialogue = dialogues[5].GetComponent<Dialogue>();
+        hotDialogue = dialogues[6].GetComponent<Dialogue>();
+        coldDialogue = dialogues[7].GetComponent<Dialogue>();
         foreach (GameObject dialogue in dialogues)
         { 
             dialogue.SetActive(false);
@@ -52,5 +56,15 @@ public class disableOnStart : MonoBehaviour {
     {
         miniDialogue.enable();
         dialogues[5].SetActive(true);
+    }
+    public void HotWeather()
+    {
+        hotDialogue.enable();
+        dialogues[6].SetActive(true);
+    }
+    public void ColdWeather()
+    {
+        coldDialogue.enable();
+        dialogues[7].SetActive(true);
     }
 }
